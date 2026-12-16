@@ -6,11 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Polyrhythm Visualizer | Dimitar Dimitrov</title>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
     <!-- Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
@@ -87,7 +82,6 @@
 
         .play-btn:hover {
             transform: scale(1.1);
-            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
         }
 
         .ctrl-btn {
@@ -117,7 +111,7 @@
     <nav class="nav">
         <div class="container nav-container">
             <a href="../index.html" class="nav-brand">
-                <i class="fa-solid fa-arrow-left" style="margin-right: 0.5rem;"></i> DD
+                <i class="fa-solid fa-arrow-left" style="margin-right: 0.5rem;"></i> Dimitar Dimitrov
             </a>
             <span style="color: var(--text-secondary);">Polyrhythm Visualizer</span>
         </div>
@@ -271,14 +265,14 @@
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
             // Draw main circle
-            ctx.strokeStyle = 'rgba(99, 102, 241, 0.3)';
+            ctx.strokeStyle = 'rgba(110, 168, 232, 0.3)';
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
             ctx.stroke();
 
             // Draw center point
-            ctx.fillStyle = 'rgba(99, 102, 241, 0.5)';
+            ctx.fillStyle = 'rgba(110, 168, 232, 0.5)';
             ctx.beginPath();
             ctx.arc(centerX, centerY, 4, 0, Math.PI * 2);
             ctx.fill();

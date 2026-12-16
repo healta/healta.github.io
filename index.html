@@ -4,458 +4,218 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dimitar Dimitrov</title>
+    <meta name="description" content="Dimitar Dimitrov, data engineer in Tartu, Estonia. Things I've built for fun: data projects, small tools and browser toys.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Dimitar Dimitrov">
-    <meta property="og:title" content="Dimitar Dimitrov | Data Engineer & Backend Developer">
-    <meta property="og:description"
-        content="Data Engineer & Backend Developer specializing in distributed data pipelines, high-throughput systems, and interactive algorithmic visualizations.">
+    <meta property="og:title" content="Dimitar Dimitrov">
+    <meta property="og:description" content="Data engineer in Tartu, Estonia. Things I've built for fun: data projects, small tools and browser toys.">
     <meta property="og:url" content="https://healta.github.io/">
-
-    <title>Dimitar Dimitrov | Data Engineer & Backend Developer</title>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <!-- Icons -->
-    <link href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="css/styles.css">
+    <meta property="og:image" content="https://healta.github.io/images/thumbs/twin-towns.jpg">
+    <link rel="stylesheet" href="css/site.css">
 </head>
 
 <body>
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="container nav-container">
-            <a href="#" class="nav-brand">DD</a>
-            <ul class="nav-links">
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
+    <!-- Title screen -->
+    <header class="intro">
+        <div class="wrap topbar">
+            <a class="home" href="#">Dimitar Dimitrov</a>
+            <nav>
+                <a href="#projects">Projects</a>
+                <a class="cv" href="Dimitar_Dimitrov_CV.pdf">CV</a>
+            </nav>
         </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-        <div class="bg-gradient-mesh"></div>
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-
-        <div class="hero-content">
-            <h1 class="hero-title">
-                Hi, I'm <span class="gradient-text">Dimitar Dimitrov</span>
-            </h1>
-            <p class="hero-subtitle">
-                Data Engineer & Backend Developer specializing in terabyte-scale data pipelines,
-                distributed processing systems, and interactive algorithmic visualizations.
-            </p>
-            <div class="hero-cta">
-                <a href="#projects" class="btn btn-primary">
-                    <i class="fa-solid fa-folder-open"></i>
-                    View Projects
-                </a>
-                <a href="Dimitar_Dimitrov_CV.pdf" target="_blank" class="btn btn-secondary">
-                    <i class="fa-solid fa-file-lines"></i>
-                    Resume (PDF)
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="section" id="projects" style="background: var(--bg-secondary);">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Featured & Interactive Projects</h2>
-                <p class="section-subtitle">Data collection platforms, algorithmic problem solving, and interactive simulations</p>
-            </div>
-
-            <div class="grid grid-cols-3 gap-lg stagger-children">
-                <!-- Webscraping -->
-                <article class="project-card">
-                    <img src="images/scrapy.png" alt="Webscraping project" class="project-card-image">
-                    <div class="project-card-content">
-                        <h3 class="project-card-title">Webscraping Platform</h3>
-                        <p class="project-card-description">
-                            Data collection using Scrapy and Selenium, with sqlite3 storage and fastAPI REST endpoints.
-                        </p>
-                        <div class="project-card-tags">
-                            <span class="tag tag-cyan"><i class="devicon-python-plain"></i> Python</span>
-                            <span class="tag tag-emerald"><i class="devicon-fastapi-plain"></i> FastAPI</span>
-                        </div>
-                        <div class="flex gap-sm mt-md">
-                            <a href="https://github.com/healta/nbs_scraper" target="_blank" class="btn btn-secondary"
-                                style="font-size: 0.75rem; padding: 0.375rem 0.75rem;">
-                                <i class="devicon-github-plain"></i> Scraper
-                            </a>
-                            <a href="https://github.com/healta/nbs_API" target="_blank" class="btn btn-secondary"
-                                style="font-size: 0.75rem; padding: 0.375rem 0.75rem;">
-                                <i class="devicon-github-plain"></i> API
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- TSP -->
-                <article class="project-card">
-                    <img src="images/cities.png" alt="TSP visualization" class="project-card-image">
-                    <div class="project-card-content">
-                        <h3 class="project-card-title">Travelling Salesman</h3>
-                        <p class="project-card-description">
-                            Interactive visualization of TSP solutions using various optimization algorithms.
-                        </p>
-                        <div class="project-card-tags">
-                            <span class="tag tag-amber"><i class="devicon-javascript-plain"></i> JavaScript</span>
-                        </div>
-                        <a href="projects/tsp.html" class="btn btn-secondary mt-md"
-                            style="font-size: 0.75rem; padding: 0.375rem 0.75rem;">
-                            <i class="fa-solid fa-arrow-right"></i> View Demo
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Sorting -->
-                <article class="project-card">
-                    <img src="images/soring.png" alt="Sorting algorithms" class="project-card-image">
-                    <div class="project-card-content">
-                        <h3 class="project-card-title">Sorting Algorithms</h3>
-                        <p class="project-card-description">
-                            Visual comparison of different sorting algorithms and their performance characteristics.
-                        </p>
-                        <div class="project-card-tags">
-                            <span class="tag tag-amber"><i class="devicon-javascript-plain"></i> JavaScript</span>
-                        </div>
-                        <a href="projects/sorting.html" class="btn btn-secondary mt-md"
-                            style="font-size: 0.75rem; padding: 0.375rem 0.75rem;">
-                            <i class="fa-solid fa-arrow-right"></i> View Demo
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Maze -->
-                <article class="project-card">
-                    <img src="images/mazes.png" alt="Maze algorithms" class="project-card-image">
-                    <div class="project-card-content">
-                        <h3 class="project-card-title">Maze Algorithms</h3>
-                        <p class="project-card-description">
-                            Pathfinding visualization showcasing various maze solving algorithms.
-                        </p>
-                        <div class="project-card-tags">
-                            <span class="tag tag-amber"><i class="devicon-javascript-plain"></i> JavaScript</span>
-                        </div>
-                        <a href="projects/maze.html" class="btn btn-secondary mt-md"
-                            style="font-size: 0.75rem; padding: 0.375rem 0.75rem;">
-                            <i class="fa-solid fa-arrow-right"></i> View Demo
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Conway's Game of Life -->
-                <article class="project-card">
-                    <div class="project-card-image"
-                        style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); display: flex; align-items: center; justify-content: center;">
-                        <i class="fa-solid fa-grid" style="font-size: 4rem; color: rgba(255,255,255,0.3);"></i>
-                    </div>
-                    <div class="project-card-content">
-                        <h3 class="project-card-title">Conway's Game of Life</h3>
-                        <p class="project-card-description">
-                            Cellular automaton with customizable rules, zoom/pan, and high-performance rendering.
-                        </p>
-                        <div class="project-card-tags">
-                            <span class="tag tag-amber"><i class="devicon-javascript-plain"></i> JavaScript</span>
-                        </div>
-                        <a href="projects/conway.html" class="btn btn-secondary mt-md"
-                            style="font-size: 0.75rem; padding: 0.375rem 0.75rem;">
-                            <i class="fa-solid fa-arrow-right"></i> View Demo
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Particles -->
-                <article class="project-card">
-                    <div class="project-card-image"
-                        style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display: flex; align-items: center; justify-content: center;">
-                        <i class="fa-solid fa-atom" style="font-size: 4rem; color: rgba(255,255,255,0.3);"></i>
-                    </div>
-                    <div class="project-card-content">
-                        <h3 class="project-card-title">Particle Simulation</h3>
-                        <p class="project-card-description">
-                            Interactive particle system with configurable attraction/repulsion behaviors.
-                        </p>
-                        <div class="project-card-tags">
-                            <span class="tag tag-amber"><i class="devicon-javascript-plain"></i> JavaScript</span>
-                        </div>
-                        <a href="projects/particles.html" class="btn btn-secondary mt-md"
-                            style="font-size: 0.75rem; padding: 0.375rem 0.75rem;">
-                            <i class="fa-solid fa-arrow-right"></i> View Demo
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Polyrhythm -->
-                <article class="project-card">
-                    <div class="project-card-image"
-                        style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); display: flex; align-items: center; justify-content: center;">
-                        <i class="fa-solid fa-music" style="font-size: 4rem; color: rgba(255,255,255,0.3);"></i>
-                    </div>
-                    <div class="project-card-content">
-                        <h3 class="project-card-title">Polyrhythm Visualizer</h3>
-                        <p class="project-card-description">
-                            Mesmerizing audio-visual polyrhythm generator with synchronized sounds.
-                        </p>
-                        <div class="project-card-tags">
-                            <span class="tag tag-amber"><i class="devicon-javascript-plain"></i> JavaScript</span>
-                        </div>
-                        <a href="projects/polyrhythm.html" class="btn btn-secondary mt-md"
-                            style="font-size: 0.75rem; padding: 0.375rem 0.75rem;">
-                            <i class="fa-solid fa-arrow-right"></i> View Demo
-                        </a>
-                    </div>
-                </article>
-
-                <!-- ECA -->
-                <article class="project-card">
-                    <div class="project-card-image"
-                        style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); display: flex; align-items: center; justify-content: center;">
-                        <i class="fa-solid fa-diagram-project"
-                            style="font-size: 4rem; color: rgba(255,255,255,0.3);"></i>
-                    </div>
-                    <div class="project-card-content">
-                        <h3 class="project-card-title">Elementary Cellular Automata</h3>
-                        <p class="project-card-description">
-                            1D cellular automaton explorer with all 256 Wolfram rules.
-                        </p>
-                        <div class="project-card-tags">
-                            <span class="tag tag-amber"><i class="devicon-javascript-plain"></i> JavaScript</span>
-                        </div>
-                        <a href="projects/eca.html" class="btn btn-secondary mt-md"
-                            style="font-size: 0.75rem; padding: 0.375rem 0.75rem;">
-                            <i class="fa-solid fa-arrow-right"></i> View Demo
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Discord Bot -->
-                <article class="project-card">
-                    <img src="images/discord.png" alt="Discord bot" class="project-card-image">
-                    <div class="project-card-content">
-                        <h3 class="project-card-title">Discord Bot</h3>
-                        <p class="project-card-description">
-                            Bot for checking Warmane player/guild activity via armory API integration.
-                        </p>
-                        <div class="project-card-tags">
-                            <span class="tag tag-cyan"><i class="devicon-python-plain"></i> Python</span>
-                        </div>
-                        <a href="https://github.com/healta/discordBot" target="_blank" class="btn btn-secondary mt-md"
-                            style="font-size: 0.75rem; padding: 0.375rem 0.75rem;">
-                            <i class="devicon-github-plain"></i> Source
-                        </a>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="section" id="skills">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Skills & Technologies</h2>
-                <p class="section-subtitle">Tools and languages I work with</p>
-            </div>
-
-            <div class="skills-grid">
-                <div class="skill-icon">
-                    <i class="devicon-python-plain colored"></i>
-                    <span>Python</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="devicon-scala-plain colored"></i>
-                    <span>Scala</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="devicon-apachespark-original colored"></i>
-                    <span>Spark</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="devicon-apacheairflow-plain colored"></i>
-                    <span>Airflow</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="devicon-apachekafka-original colored"></i>
-                    <span>Kafka</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="devicon-fastapi-plain colored"></i>
-                    <span>FastAPI</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="devicon-postgresql-plain colored"></i>
-                    <span>PostgreSQL</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="devicon-docker-plain colored"></i>
-                    <span>Docker</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="devicon-kubernetes-plain colored"></i>
-                    <span>Kubernetes</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="devicon-grafana-plain colored"></i>
-                    <span>Grafana</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="devicon-prometheus-original colored"></i>
-                    <span>Prometheus</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="devicon-pytest-plain colored"></i>
-                    <span>pytest</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="devicon-linux-plain colored"></i>
-                    <span>Linux</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="devicon-git-plain colored"></i>
-                    <span>Git</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="devicon-github-plain"></i>
-                    <span>GitHub</span>
-                </div>
-                <div class="skill-icon">
-                    <i class="devicon-javascript-plain colored"></i>
-                    <span>JavaScript</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="section" id="about" style="background: var(--bg-secondary);">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">About Me</h2>
-            </div>
-
-            <div class="glass-card" style="max-width: 800px; margin: 0 auto;">
-                <p style="font-size: 1.125rem; margin-bottom: var(--space-lg);">
-                    Hello! I'm Dimitar Dimitrov, a Data Engineer & Backend Developer with 3+ years of experience designing and operating production-grade data pipelines, distributed systems, and web data extraction platforms.
-                </p>
-                <p style="margin-bottom: var(--space-lg);">
-                    My primary focus is on high-throughput data processing, system reliability, and performance optimization—such as slashing daily ETL execution times by 55% at SoftServe using Spark and Scala, and instrumenting robust pipeline observability with Prometheus and Grafana.
+        <div class="wrap intro-body">
+            <div>
+                <h1>Dimitar Dimitrov</h1>
+                <p class="role">Data engineer in Tartu, Estonia</p>
+                <p>
+                    I'm originally from Bulgaria and have moved to Estonia permanently.
                 </p>
                 <p>
-                    Beyond data infrastructure, I have a deep passion for algorithms, creative coding, and turning abstract concepts into interactive visual experiences. Based in Tartu, Estonia, and open to remote EU B2B contracts as well as hybrid roles in Tartu or Tallinn.
+                    This site is where I keep the things I build in my spare time. Most of them started as
+                    "I wonder how that works": maps, small tools, simulations and the odd data project.
+                </p>
+                <div class="actions">
+                    <a class="button solid" href="Dimitar_Dimitrov_CV.pdf">View my CV (PDF)</a>
+                    <a class="button" href="#projects">See what I've made ↓</a>
+                </div>
+                <p class="contact-line">
+                    <a href="https://github.com/healta">GitHub</a><a href="https://linkedin.com/in/dimitar-vasilev-dimitrov">LinkedIn</a><a href="mailto:dimitar.vasilev.dimitrov95@gmail.com">Email</a>
                 </p>
             </div>
-        </div>
-    </section>
 
-    <!-- Contact Section -->
-    <section class="section" id="contact">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Get In Touch</h2>
-                <p class="section-subtitle">Have a question or want to work together?</p>
+            <div class="peek" aria-label="A few of the projects">
+                <a href="#twin-towns"><img src="images/thumbs/twin-towns.jpg" width="800" height="500" alt="Twin towns map"></a>
+                <a href="#sequator"><img src="images/thumbs/sequator.jpg" width="800" height="500" alt="Stacked night-sky photo"></a>
+                <a href="#declarations"><img src="images/thumbs/declarations.jpg" width="800" height="500" alt="Asset declarations by region"></a>
+                <a href="#conway"><img src="images/thumbs/conway.jpg" width="800" height="500" alt="Game of Life"></a>
+                <p class="peek-note">A few of the things further down.</p>
             </div>
+        </div>
 
-            <div class="contact-grid" style="max-width: 900px; margin: 0 auto;">
-                <div>
-                    <ul class="contact-links">
-                        <li>
-                            <a href="https://linkedin.com/in/dimitar-vasilev-dimitrov" target="_blank" class="contact-link">
-                                <i class="fa-brands fa-linkedin"></i>
-                                linkedin.com/in/dimitar-vasilev-dimitrov
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://github.com/healta" target="_blank" class="contact-link">
-                                <i class="fa-brands fa-github"></i>
-                                github.com/healta
-                            </a>
-                        </li>
-                        <li>
-                            <a href="mailto:dimitar.vasilev.dimitrov95@gmail.com" class="contact-link">
-                                <i class="fa-solid fa-envelope"></i>
-                                dimitar.vasilev.dimitrov95@gmail.com
-                            </a>
-                        </li>
-                        <li>
-                            <a href="Dimitar_Dimitrov_CV.pdf" target="_blank" class="contact-link">
-                                <i class="fa-solid fa-file-lines"></i>
-                                Download CV (PDF)
-                            </a>
-                        </li>
-                    </ul>
+        <div class="scroll-cue"><a href="#projects">Scroll down for projects ↓</a></div>
+    </header>
+
+    <main>
+        <!-- Projects -->
+        <section class="block" id="projects">
+            <div class="wrap">
+                <h2>Things I've made</h2>
+                <p class="lead">
+                    Mostly made for fun, in my own time. Some I use every day, some are toys, and a couple are
+                    still unfinished. Roughly grouped by what they are.
+                </p>
+                <p class="jump">
+                    <a href="#data">Data</a>
+                    <a href="#tools">Tools</a>
+                    <a href="#toys">Browser toys</a>
+                </p>
+
+                <div class="group" id="data">
+                    <h3>Data</h3>
+                    <p class="note">Collecting public data, cleaning it up and making it browsable.</p>
+                    <div class="cards">
+                        <article class="card" id="declarations">
+                            <a class="thumb" href="https://github.com/healta/bg-asset-declarations"><img src="images/thumbs/declarations.jpg" width="800" height="500" loading="lazy" alt="Map of Bulgaria shaded by declared income"></a>
+                            <h4><a href="https://github.com/healta/bg-asset-declarations">Bulgarian asset declarations</a></h4>
+                            <p>All ~183,000 asset declarations Bulgarian officials have filed, parsed and turned into a site with rankings and a map by region.</p>
+                            <p class="meta">Python · 2026</p>
+                            <p class="go"><a href="https://github.com/healta/bg-asset-declarations">Code</a></p>
+                        </article>
+
+                        <article class="card" id="twin-towns">
+                            <a class="thumb" href="https://healta.github.io/sister-cities-map/"><img src="images/thumbs/twin-towns.jpg" width="800" height="500" loading="lazy" alt="World map of twin towns"></a>
+                            <h4><a href="https://healta.github.io/sister-cities-map/">Twin towns map</a></h4>
+                            <p>The world's sister cities on a map and as a graph. Click a city to see its twins, or find the chain between any two.</p>
+                            <p class="meta">JavaScript, Python · 2026</p>
+                            <p class="go"><a href="https://healta.github.io/sister-cities-map/">Open</a><a href="https://github.com/healta/sister-cities-map">Code</a></p>
+                        </article>
+
+                        <article class="card" id="chess">
+                            <a class="thumb" href="https://github.com/healta/chess_database"><img src="images/thumbs/chess.jpg" width="800" height="500" loading="lazy" alt="Chess board next to the data pipeline steps"></a>
+                            <h4><a href="https://github.com/healta/chess_database">Chess database</a></h4>
+                            <p>Grandmaster games turned into a small data warehouse with dbt and DuckDB. Still in progress.</p>
+                            <p class="meta">Python, dbt · 2026</p>
+                            <p class="go"><a href="https://github.com/healta/chess_database">Code</a></p>
+                        </article>
+
+                        <article class="card" id="lakehouse">
+                            <a class="thumb" href="https://github.com/healta/lakehouse-lab"><img src="images/thumbs/lakehouse.jpg" width="800" height="500" loading="lazy" alt="Architecture diagram of the lab"></a>
+                            <h4><a href="https://github.com/healta/lakehouse-lab">Lakehouse lab</a></h4>
+                            <p>A data platform in Docker to practise on at home: Spark, Delta Lake, Unity Catalog, Airflow, dbt and Jupyter.</p>
+                            <p class="meta">Docker, Spark · 2026</p>
+                            <p class="go"><a href="https://github.com/healta/lakehouse-lab">Code</a></p>
+                        </article>
+
+                        <article class="card" id="nbs">
+                            <a class="thumb" href="https://github.com/healta/nbs_scraper"><img src="images/thumbs/nbs.jpg" width="800" height="500" loading="lazy" alt="Scraper pipeline steps"></a>
+                            <h4><a href="https://github.com/healta/nbs_scraper">NBS scraper and API</a></h4>
+                            <p>A Scrapy spider for the National Bank of Slovakia website, with a FastAPI service on top.</p>
+                            <p class="meta">Python, Scrapy, FastAPI · 2022</p>
+                            <p class="go"><a href="https://github.com/healta/nbs_scraper">Scraper</a><a href="https://github.com/healta/nbs_API">API</a></p>
+                        </article>
+                    </div>
                 </div>
 
-                <form action="https://formspree.io/dimitar.vasilev.dimitrov95@gmail.com" method="POST"
-                    class="contact-form">
-                    <input type="email" name="email" placeholder="Your email" class="input" required>
-                    <textarea name="message" placeholder="Your message" rows="5" class="input" style="resize: vertical;"
-                        required></textarea>
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        Send Message
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
+                <div class="group" id="tools">
+                    <h3>Tools</h3>
+                    <p class="note">Programs I wanted for myself and actually use.</p>
+                    <div class="cards">
+                        <article class="card" id="sequator">
+                            <a class="thumb" href="https://github.com/healta/rust-sequator"><img src="images/thumbs/sequator.jpg" width="800" height="500" loading="lazy" alt="Milky Way over a beach, stacked from ten photos"></a>
+                            <h4><a href="https://github.com/healta/rust-sequator">rust-sequator</a></h4>
+                            <p>A Rust version of Sequator, a free tool that stacks night-sky photos into one clean image. About twice as fast on my test set.</p>
+                            <p class="meta">Rust · 2026</p>
+                            <p class="credit">Image stacked from Sebastien Guyader's sample photos (CC BY-SA).</p>
+                            <p class="go"><a href="https://github.com/healta/rust-sequator">Code</a></p>
+                        </article>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p class="footer-text">
-                © 2026 Dimitar Dimitrov. Built with passion and lots of ☕
-            </p>
+                        <article class="card" id="audiobook">
+                            <a class="thumb" href="https://github.com/healta/audiobook-maker"><img src="images/thumbs/audiobook.jpg" width="800" height="500" loading="lazy" alt="A book goes in, an audiobook comes out"></a>
+                            <h4><a href="https://github.com/healta/audiobook-maker">Audiobook maker</a></h4>
+                            <p>Put an English book in a folder, get a chaptered audiobook back. Runs in Docker on my home server.</p>
+                            <p class="meta">Python, Docker · 2026</p>
+                            <p class="go"><a href="https://github.com/healta/audiobook-maker">Code</a></p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="group" id="toys">
+                    <h3>Browser toys</h3>
+                    <p class="note">Algorithms and simulations in plain JavaScript. They run right here, nothing to install.</p>
+                    <div class="cards">
+                        <article class="card" id="conway">
+                            <a class="thumb" href="projects/conway.html"><img src="images/thumbs/conway.jpg" width="800" height="500" loading="lazy" alt="Game of Life cells"></a>
+                            <h4><a href="projects/conway.html">Game of Life</a></h4>
+                            <p>Conway's cellular automaton with rule presets, your own rules, zoom and big grids.</p>
+                            <p class="meta">JavaScript · 2023</p>
+                            <p class="go"><a href="projects/conway.html">Open</a></p>
+                        </article>
+
+                        <article class="card" id="maze">
+                            <a class="thumb" href="projects/maze.html"><img src="images/thumbs/maze.jpg" width="800" height="500" loading="lazy" alt="A maze being solved"></a>
+                            <h4><a href="projects/maze.html">Maze generator and solver</a></h4>
+                            <p>Three ways to build a maze and three ways to solve it, step by step.</p>
+                            <p class="meta">JavaScript · 2022</p>
+                            <p class="go"><a href="projects/maze.html">Open</a></p>
+                        </article>
+
+                        <article class="card" id="sorting">
+                            <a class="thumb" href="projects/sorting.html"><img src="images/thumbs/sorting.jpg" width="800" height="500" loading="lazy" alt="Bars being sorted"></a>
+                            <h4><a href="projects/sorting.html">Sorting algorithms</a></h4>
+                            <p>Watch six sorting algorithms work through an array. Bogosort included, for fun.</p>
+                            <p class="meta">JavaScript · 2022</p>
+                            <p class="go"><a href="projects/sorting.html">Open</a></p>
+                        </article>
+
+                        <article class="card" id="particles">
+                            <a class="thumb" href="projects/particles.html"><img src="images/thumbs/particles.jpg" width="800" height="500" loading="lazy" alt="Clusters of coloured particles"></a>
+                            <h4><a href="projects/particles.html">Particles</a></h4>
+                            <p>Coloured particles that attract or repel each other by rules you set.</p>
+                            <p class="meta">JavaScript · 2022</p>
+                            <p class="go"><a href="projects/particles.html">Open</a></p>
+                        </article>
+
+                        <article class="card" id="eca">
+                            <a class="thumb" href="projects/eca.html"><img src="images/thumbs/eca.jpg" width="800" height="500" loading="lazy" alt="Rule 30 pattern"></a>
+                            <h4><a href="projects/eca.html">Elementary cellular automata</a></h4>
+                            <p>All 256 of Wolfram's one-dimensional rules. The picture is rule 30.</p>
+                            <p class="meta">JavaScript · 2022</p>
+                            <p class="go"><a href="projects/eca.html">Open</a></p>
+                        </article>
+
+                        <article class="card" id="polyrhythm">
+                            <a class="thumb" href="projects/polyrhythm.html"><img src="images/thumbs/polyrhythm.jpg" width="800" height="500" loading="lazy" alt="Dots on a circle"></a>
+                            <h4><a href="projects/polyrhythm.html">Polyrhythm</a></h4>
+                            <p>Dots circling at different speeds, each playing a note as it comes round. Turn the sound on.</p>
+                            <p class="meta">JavaScript · 2022</p>
+                            <p class="go"><a href="projects/polyrhythm.html">Open</a></p>
+                        </article>
+
+                        <article class="card" id="tsp">
+                            <a class="thumb" href="projects/tsp.html"><img src="images/thumbs/tsp.jpg" width="800" height="500" loading="lazy" alt="Cities joined into a tour"></a>
+                            <h4><a href="projects/tsp.html">Travelling salesman</a></h4>
+                            <p>Click to place cities, join them into a tour and try to shorten it. An early experiment.</p>
+                            <p class="meta">JavaScript · 2022</p>
+                            <p class="go"><a href="projects/tsp.html">Open</a></p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            Dimitar Dimitrov · Tartu, Estonia ·
+            <a href="mailto:dimitar.vasilev.dimitrov95@gmail.com">dimitar.vasilev.dimitrov95@gmail.com</a> ·
+            <a href="Dimitar_Dimitrov_CV.pdf">CV (PDF)</a> ·
+            <a href="https://github.com/healta">GitHub</a> ·
+            <a href="https://linkedin.com/in/dimitar-vasilev-dimitrov">LinkedIn</a>
         </div>
     </footer>
-
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-
-        // Active nav link on scroll
-        const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('.nav-link');
-
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 100;
-                if (scrollY >= sectionTop) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('active');
-                }
-            });
-        });
-    </script>
 </body>
 
 </html>

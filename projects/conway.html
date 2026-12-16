@@ -6,13 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Conway's Game of Life | Dimitar Dimitrov</title>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-
     <!-- Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
@@ -241,7 +234,6 @@
 
         .play-btn:hover {
             transform: scale(1.1);
-            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
         }
 
         .step-btn {
@@ -309,7 +301,7 @@
     <nav class="nav">
         <div class="container nav-container">
             <a href="../index.html" class="nav-brand">
-                <i class="fa-solid fa-arrow-left" style="margin-right: 0.5rem;"></i> DD
+                <i class="fa-solid fa-arrow-left" style="margin-right: 0.5rem;"></i> Dimitar Dimitrov
             </a>
             <span style="color: var(--text-secondary);">Conway's Game of Life</span>
         </div>
@@ -631,7 +623,7 @@
                 ctx.fillRect(0, 0, this.gridSize * this.cellSize, this.gridSize * this.cellSize);
 
                 // Draw cells
-                ctx.fillStyle = '#6366f1';
+                ctx.fillStyle = '#6ea8e8';
                 for (let y = 0; y < this.gridSize; y++) {
                     for (let x = 0; x < this.gridSize; x++) {
                         if (this.grid[this.getIndex(x, y)]) {

@@ -6,11 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Elementary Cellular Automaton | Dimitar Dimitrov</title>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
     <!-- Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
@@ -190,7 +185,7 @@
         }
 
         .preset-btn:hover {
-            background: rgba(99, 102, 241, 0.2);
+            background: rgba(110, 168, 232, 0.2);
             border-color: var(--accent-primary);
             color: var(--accent-primary);
         }
@@ -230,8 +225,6 @@
         }
 
         .ctrl-btn.primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
         }
 
         .size-display {
@@ -266,7 +259,7 @@
         }
 
         .famous-rule:hover {
-            background: rgba(99, 102, 241, 0.15);
+            background: rgba(110, 168, 232, 0.15);
             border-color: var(--accent-primary);
         }
 
@@ -288,7 +281,7 @@
     <nav class="nav">
         <div class="container nav-container">
             <a href="../index.html" class="nav-brand">
-                <i class="fa-solid fa-arrow-left" style="margin-right: 0.5rem;"></i> DD
+                <i class="fa-solid fa-arrow-left" style="margin-right: 0.5rem;"></i> Dimitar Dimitrov
             </a>
             <span style="color: var(--text-secondary);">Elementary Cellular Automaton</span>
         </div>
@@ -502,7 +495,7 @@
             ctx.fillStyle = '#12121a';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            ctx.fillStyle = '#6366f1';
+            ctx.fillStyle = '#6ea8e8';
 
             // Draw and evolve
             for (let gen = 0; gen < generations; gen++) {

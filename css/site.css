@@ -1,0 +1,353 @@
+/* Home page: a title screen, then project cards. Light, flat, no effects. */
+
+:root {
+    --bg: #ffffff;
+    --bg-soft: #f4f3ef;
+    --text: #1f1f1f;
+    --muted: #6b6b6b;
+    --rule: #e2e0da;
+    --link: #1a5fb4;
+    --wide: 1120px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+a {
+    color: var(--link);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.wrap {
+    max-width: var(--wide);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ---------- Title screen ---------- */
+
+.intro {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--rule);
+}
+
+.intro > .wrap {
+    width: 100%;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    font-size: 0.95rem;
+}
+
+.topbar .home {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.topbar nav a {
+    color: var(--text);
+    margin-left: 1.25rem;
+    text-decoration: none;
+}
+
+.topbar nav .cv {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--link);
+    color: var(--link);
+    font-weight: 600;
+}
+
+.topbar nav a:hover,
+.topbar .home:hover {
+    text-decoration: underline;
+}
+
+.intro-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 3.5rem;
+    align-items: center;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+.intro h1 {
+    font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.4rem;
+}
+
+.intro .role {
+    font-size: 1.2rem;
+    color: var(--muted);
+    margin: 0 0 1.75rem;
+}
+
+.intro p {
+    font-size: 1.075rem;
+    max-width: 36rem;
+    margin: 0 0 1rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--text);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.button.solid {
+    background: var(--link);
+    border-color: var(--link);
+    color: var(--bg);
+    font-weight: 600;
+}
+
+.button:hover {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.button.solid:hover {
+    background: #134a8e;
+    border-color: #134a8e;
+    color: var(--bg);
+}
+
+.intro .contact-line {
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.contact-line a + a::before {
+    content: "·";
+    color: var(--muted);
+    display: inline-block;
+    margin: 0 0.5rem;
+}
+
+.peek {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+}
+
+.peek a {
+    display: block;
+    border: 1px solid var(--rule);
+}
+
+.peek-note {
+    grid-column: 1 / -1;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0.1rem 0 0;
+}
+
+.scroll-cue {
+    text-align: center;
+    padding-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.scroll-cue a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.scroll-cue a:hover {
+    color: var(--text);
+}
+
+/* ---------- Sections ---------- */
+
+section.block {
+    padding: 4rem 0 1rem;
+}
+
+section.block > .wrap > h2 {
+    font-size: 1.75rem;
+    margin: 0 0 0.5rem;
+}
+
+.lead {
+    color: var(--muted);
+    max-width: 44rem;
+    margin: 0 0 1rem;
+}
+
+.jump {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+}
+
+.jump a {
+    margin-right: 1rem;
+}
+
+.group {
+    margin-top: 2.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+}
+
+.group h3 {
+    font-size: 1.2rem;
+    margin: 0 0 0.2rem;
+}
+
+.group .note {
+    color: var(--muted);
+    margin: 0 0 1.25rem;
+}
+
+/* ---------- Project cards ---------- */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem 1.75rem;
+}
+
+.card .thumb {
+    display: block;
+    border: 1px solid var(--rule);
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--bg-soft);
+}
+
+.card .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card h4 {
+    font-size: 1.05rem;
+    margin: 0.8rem 0 0.25rem;
+}
+
+.card h4 a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.card h4 a:hover {
+    text-decoration: underline;
+}
+
+.card p {
+    margin: 0 0 0.45rem;
+    font-size: 0.95rem;
+}
+
+.card .meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.card .credit {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.card .go {
+    font-size: 0.95rem;
+}
+
+.card .go a {
+    margin-right: 1rem;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+    margin-top: 4rem;
+    padding: 1.5rem 0 2.5rem;
+    border-top: 1px solid var(--rule);
+    background: var(--bg-soft);
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 960px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .intro-body {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .peek {
+        max-width: 34rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .wrap {
+        padding-left: 1.1rem;
+        padding-right: 1.1rem;
+    }
+
+    .topbar nav a {
+        margin-left: 0.9rem;
+    }
+
+    .peek {
+        display: none;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    section.block {
+        padding-top: 3rem;
+    }
+}
