@@ -1,0 +1,13 @@
+{
+  // Cloudflare settings for dimitar.ee. "name" must stay the same as the Worker in the Cloudflare dashboard.
+  "name": "healta-github-io",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true
+  },
+  // Files in this repository are served directly; worker.js only runs for addresses that match no file.
+  "assets": {
+    "directory": "."
+  }
+}

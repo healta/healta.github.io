@@ -1,0 +1,8 @@
+# Not part of the website
+.git
+.gitignore
+.claude
+.wrangler
+node_modules
+wrangler.jsonc
+worker.js
