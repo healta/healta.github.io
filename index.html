@@ -12,219 +12,193 @@
     <meta property="og:description" content="Data engineer in Tartu, Estonia. Things I've built for fun: data projects, small tools and browser toys.">
     <meta property="og:url" content="https://dimitar.ee/">
     <meta property="og:image" content="https://dimitar.ee/images/thumbs/twin-towns.jpg">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="css/site.css">
 </head>
 
 <body>
-    <!-- Title screen -->
-    <header class="intro">
-        <div class="wrap topbar">
-            <a class="home" href="#">Dimitar Dimitrov</a>
-            <nav>
-                <a href="#projects">Projects</a>
-                <a class="cv" href="Dimitar_Dimitrov_CV.pdf">CV</a>
-            </nav>
-        </div>
+    <a class="skip" href="#projects">Skip to projects</a>
 
-        <div class="wrap intro-body">
-            <div>
-                <h1>Dimitar Dimitrov</h1>
-                <p class="role">Data engineer in Tartu, Estonia</p>
-                <p>
-                    I'm originally from Bulgaria and have moved to Estonia permanently.
-                </p>
-                <p>
-                    This site is where I keep the things I build in my spare time. Most of them started as
-                    "I wonder how that works": maps, small tools, simulations and the odd data project.
-                </p>
-                <div class="actions">
-                    <a class="button solid" href="Dimitar_Dimitrov_CV.pdf">View my CV (PDF)</a>
-                    <a class="button" href="#projects">See what I've made ↓</a>
-                </div>
-                <p class="contact-line">
-                    <a href="https://github.com/healta">GitHub</a><a href="https://linkedin.com/in/dimitar-vasilev-dimitrov">LinkedIn</a><a href="mailto:dimitar.vasilev.dimitrov95@gmail.com">Email</a>
-                </p>
+    <!-- Title screen. js/engine.js draws the moving board behind the words. -->
+    <header class="hero">
+        <canvas aria-hidden="true"></canvas>
+        <nav class="bar" aria-label="Page">
+            <a href="#projects">Projects</a>
+            <a class="cv" href="Dimitar_Dimitrov_CV.pdf">CV</a>
+        </nav>
+        <div class="title">
+            <h1>Dimitar Dimitrov</h1>
+            <p class="role">Data engineer in Tartu, Estonia</p>
+            <p class="bio">I'm originally from Bulgaria and have moved to Estonia permanently. This site is where I keep the things I build in my spare time.</p>
+            <div class="actions">
+                <a class="button solid" href="Dimitar_Dimitrov_CV.pdf">View my CV (PDF)</a>
+                <a class="button" href="#projects">See what I've made ↓</a>
             </div>
-
-            <div class="peek" aria-label="A few of the projects">
-                <a href="#twin-towns"><img src="images/thumbs/twin-towns.jpg" width="800" height="500" alt="Twin towns map"></a>
-                <a href="#sequator"><img src="images/thumbs/sequator.jpg" width="800" height="500" alt="Stacked night-sky photo"></a>
-                <a href="#declarations"><img src="images/thumbs/declarations.jpg" width="800" height="500" alt="Asset declarations by region"></a>
-                <a href="#conway"><img src="images/thumbs/conway.jpg" width="800" height="500" alt="Game of Life"></a>
-                <p class="peek-note">A few of the things further down.</p>
-            </div>
+            <p class="contact"><a href="https://github.com/healta">GitHub</a><a href="https://linkedin.com/in/dimitar-vasilev-dimitrov">LinkedIn</a><a href="mailto:dimitar.vasilev.dimitrov95@gmail.com">Email</a></p>
         </div>
-
-        <div class="scroll-cue"><a href="#projects">Scroll down for projects ↓</a></div>
+        <button class="hold" type="button" hidden>Pause</button>
     </header>
 
-    <main>
-        <!-- Projects -->
-        <section class="block" id="projects">
-            <div class="wrap">
-                <h2>Things I've made</h2>
-                <p class="lead">
-                    Mostly made for fun, in my own time. Some I use every day, some are toys, and a couple are
-                    still unfinished. Roughly grouped by what they are.
-                </p>
-                <p class="jump">
-                    <a href="#data">Data</a>
-                    <a href="#tools">Tools</a>
-                    <a href="#toys">Browser toys</a>
-                </p>
+    <main id="projects">
+        <h2>Things I've made</h2>
+        <p class="lead">Most of them started as "I wonder how that works": maps, small tools, simulations and the odd data project.</p>
+        <nav class="jump" aria-label="Groups of projects"><a href="#data">Data</a><a href="#tools">Tools</a><a href="#games">Games and simulations</a><a href="#algorithms">Algorithms</a></nav>
 
-                <div class="group" id="data">
-                    <h3>Data</h3>
-                    <p class="note">Collecting public data, cleaning it up and making it browsable.</p>
-                    <div class="cards">
-                        <article class="card" id="declarations">
-                            <a class="thumb" href="/bg-asset-declarations/"><img src="images/thumbs/declarations.jpg" width="800" height="500" loading="lazy" alt="Map of Bulgaria shaded by declared income"></a>
-                            <h4><a href="/bg-asset-declarations/">Bulgarian asset declarations</a></h4>
-                            <p>All ~183,000 asset declarations Bulgarian officials have filed, parsed and turned into a site with rankings and a map by region.</p>
-                            <p class="meta">Python · 2026</p>
-                            <p class="go"><a href="/bg-asset-declarations/">Open</a><a href="https://github.com/healta/bg-asset-declarations">Code</a></p>
-                        </article>
+        <section class="group" id="data">
+            <h3>Data</h3>
+            <div class="cards">
+                <article class="card" id="declarations">
+                    <a class="thumb" tabindex="-1" href="/bg-asset-declarations/"><img src="images/thumbs/declarations.jpg" width="800" height="500" loading="lazy" alt="Map of Bulgaria shaded by declared income"></a>
+                    <h4><a href="/bg-asset-declarations/">Bulgarian asset declarations</a></h4>
+                    <p>All ~183,000 asset declarations Bulgarian officials have filed, parsed and turned into a site with rankings and a map by region.</p>
+                    <p class="meta">Python · 2026</p>
+                    <p class="go"><a href="/bg-asset-declarations/" aria-label="Open Bulgarian asset declarations">Open</a><a href="https://github.com/healta/bg-asset-declarations" aria-label="Code for Bulgarian asset declarations">Code</a></p>
+                </article>
 
-                        <article class="card" id="twin-towns">
-                            <a class="thumb" href="/sister-cities-map/"><img src="images/thumbs/twin-towns.jpg" width="800" height="500" loading="lazy" alt="World map of twin towns"></a>
-                            <h4><a href="/sister-cities-map/">Twin towns map</a></h4>
-                            <p>The world's sister cities on a map and as a graph. Click a city to see its twins, or find the chain between any two.</p>
-                            <p class="meta">JavaScript, Python · 2026</p>
-                            <p class="go"><a href="/sister-cities-map/">Open</a><a href="https://github.com/healta/sister-cities-map">Code</a></p>
-                        </article>
+                <article class="card" id="twin-towns">
+                    <a class="thumb" tabindex="-1" href="/sister-cities-map/"><img src="images/thumbs/twin-towns.jpg" width="800" height="500" loading="lazy" alt="World map of twin towns"></a>
+                    <h4><a href="/sister-cities-map/">Twin towns map</a></h4>
+                    <p>The world's sister cities on a map and as a graph. Click a city to see its twins, or find the chain between any two.</p>
+                    <p class="meta">JavaScript, Python · 2026</p>
+                    <p class="go"><a href="/sister-cities-map/" aria-label="Open Twin towns map">Open</a><a href="https://github.com/healta/sister-cities-map" aria-label="Code for Twin towns map">Code</a></p>
+                </article>
 
-                        <article class="card" id="chess">
-                            <a class="thumb" href="https://github.com/healta/chess_database"><img src="images/thumbs/chess.jpg" width="800" height="500" loading="lazy" alt="Chess board next to the data pipeline steps"></a>
-                            <h4><a href="https://github.com/healta/chess_database">Chess database</a></h4>
-                            <p>Grandmaster games turned into a small data warehouse with dbt and DuckDB. Still in progress.</p>
-                            <p class="meta">Python, dbt · 2026</p>
-                            <p class="go"><a href="https://github.com/healta/chess_database">Code</a></p>
-                        </article>
+                <article class="card" id="lakehouse">
+                    <a class="thumb" tabindex="-1" href="https://github.com/healta/lakehouse-lab"><img src="images/thumbs/lakehouse.jpg" width="800" height="500" loading="lazy" alt="Architecture diagram of the lab"></a>
+                    <h4><a href="https://github.com/healta/lakehouse-lab">Lakehouse lab</a></h4>
+                    <p>A data platform in Docker to practise on at home: Spark, Delta Lake, Unity Catalog, Airflow, dbt and Jupyter.</p>
+                    <p class="meta">Docker, Spark · 2026</p>
+                    <p class="go"><a href="https://github.com/healta/lakehouse-lab" aria-label="Code for Lakehouse lab">Code</a></p>
+                </article>
 
-                        <article class="card" id="lakehouse">
-                            <a class="thumb" href="https://github.com/healta/lakehouse-lab"><img src="images/thumbs/lakehouse.jpg" width="800" height="500" loading="lazy" alt="Architecture diagram of the lab"></a>
-                            <h4><a href="https://github.com/healta/lakehouse-lab">Lakehouse lab</a></h4>
-                            <p>A data platform in Docker to practise on at home: Spark, Delta Lake, Unity Catalog, Airflow, dbt and Jupyter.</p>
-                            <p class="meta">Docker, Spark · 2026</p>
-                            <p class="go"><a href="https://github.com/healta/lakehouse-lab">Code</a></p>
-                        </article>
-                    </div>
-                </div>
+                <article class="card" id="chess">
+                    <a class="thumb" tabindex="-1" href="https://github.com/healta/chess_database"><img src="images/thumbs/chess.jpg" width="800" height="500" loading="lazy" alt="Chess board next to the data pipeline steps"></a>
+                    <h4><a href="https://github.com/healta/chess_database">Chess database</a></h4>
+                    <p>Grandmaster games turned into a small data warehouse with dbt and DuckDB. Still in progress.</p>
+                    <p class="meta">Python, dbt · 2026</p>
+                    <p class="go"><a href="https://github.com/healta/chess_database" aria-label="Code for Chess database">Code</a></p>
+                </article>
+            </div>
+        </section>
 
-                <div class="group" id="tools">
-                    <h3>Tools</h3>
-                    <p class="note">Programs I wanted for myself and actually use.</p>
-                    <div class="cards">
-                        <article class="card" id="sequator">
-                            <a class="thumb" href="https://github.com/healta/rust-sequator"><img src="images/thumbs/sequator.jpg" width="800" height="500" loading="lazy" alt="Milky Way over a beach, stacked from ten photos"></a>
-                            <h4><a href="https://github.com/healta/rust-sequator">rust-sequator</a></h4>
-                            <p>A Rust version of Sequator, a free tool that stacks night-sky photos into one clean image. About twice as fast on my test set.</p>
-                            <p class="meta">Rust · 2026</p>
-                            <p class="credit">Image stacked from Sebastien Guyader's sample photos (CC BY-SA).</p>
-                            <p class="go"><a href="https://github.com/healta/rust-sequator">Code</a></p>
-                        </article>
+        <section class="group" id="tools">
+            <h3>Tools</h3>
+            <div class="cards">
+                <article class="card" id="sequator">
+                    <a class="thumb" tabindex="-1" href="https://github.com/healta/rust-sequator"><img src="images/thumbs/sequator.jpg" width="800" height="500" loading="lazy" alt="Milky Way over a beach, stacked from ten photos"></a>
+                    <h4><a href="https://github.com/healta/rust-sequator">rust-sequator</a></h4>
+                    <p>A Rust version of Sequator, a free tool that stacks night-sky photos into one clean image. About twice as fast on my test set.</p>
+                    <p class="meta">Rust · 2026</p>
+                    <p class="credit">Image stacked from Sebastien Guyader's sample photos (CC BY-SA).</p>
+                    <p class="go"><a href="https://github.com/healta/rust-sequator" aria-label="Code for rust-sequator">Code</a></p>
+                </article>
 
-                        <article class="card" id="relief-maps">
-                            <a class="thumb" href="https://github.com/healta/relief-maps"><img src="images/thumbs/relief-maps.jpg" width="800" height="500" loading="lazy" alt="Shaded relief map of Bulgaria"></a>
-                            <h4><a href="https://github.com/healta/relief-maps">Shaded relief maps</a></h4>
-                            <p>Pick any part of Europe, from a district to a historical empire, and turn it into a shaded relief poster. Runs on your own computer, with a live preview while you adjust the look.</p>
-                            <p class="meta">Python, WebGL · 2026</p>
-                            <p class="credit">Map data: Copernicus DEM (ESA, DLR, Airbus), © EuroGeographics, © OpenStreetMap contributors.</p>
-                            <p class="go"><a href="https://github.com/healta/relief-maps">Code</a></p>
-                        </article>
+                <article class="card" id="relief-maps">
+                    <a class="thumb" tabindex="-1" href="https://github.com/healta/relief-maps"><img src="images/thumbs/relief-maps.jpg" width="800" height="500" loading="lazy" alt="Shaded relief map of Bulgaria"></a>
+                    <h4><a href="https://github.com/healta/relief-maps">Shaded relief maps</a></h4>
+                    <p>Pick any part of Europe, from a district to a historical empire, and turn it into a shaded relief poster. Runs on your own computer, with a live preview while you adjust the look.</p>
+                    <p class="meta">Python, WebGL · 2026</p>
+                    <p class="credit">Map data: Copernicus DEM (ESA, DLR, Airbus), © EuroGeographics, © OpenStreetMap contributors.</p>
+                    <p class="go"><a href="https://github.com/healta/relief-maps" aria-label="Code for Shaded relief maps">Code</a></p>
+                </article>
 
-                        <article class="card" id="audiobook">
-                            <a class="thumb" href="https://github.com/healta/audiobook-maker"><img src="images/thumbs/audiobook.jpg" width="800" height="500" loading="lazy" alt="A book goes in, an audiobook comes out"></a>
-                            <h4><a href="https://github.com/healta/audiobook-maker">Audiobook maker</a></h4>
-                            <p>Put an English book in a folder, get a chaptered audiobook back. Runs in Docker on my home server.</p>
-                            <p class="meta">Python, Docker · 2026</p>
-                            <p class="go"><a href="https://github.com/healta/audiobook-maker">Code</a></p>
-                        </article>
-                    </div>
-                </div>
+                <article class="card" id="audiobook">
+                    <a class="thumb" tabindex="-1" href="https://github.com/healta/audiobook-maker"><img src="images/thumbs/audiobook.jpg" width="800" height="500" loading="lazy" alt="A book goes in, an audiobook comes out"></a>
+                    <h4><a href="https://github.com/healta/audiobook-maker">Audiobook maker</a></h4>
+                    <p>Put an English book in a folder, get a chaptered audiobook back. Runs in Docker on my home server.</p>
+                    <p class="meta">Python, Docker · 2026</p>
+                    <p class="go"><a href="https://github.com/healta/audiobook-maker" aria-label="Code for Audiobook maker">Code</a></p>
+                </article>
+            </div>
+        </section>
 
-                <div class="group" id="toys">
-                    <h3>Browser toys</h3>
-                    <p class="note">A chess challenge, algorithms and simulations in plain JavaScript. They run in your browser, nothing to install.</p>
-                    <div class="cards">
-                        <article class="card" id="finish-it">
-                            <a class="thumb" href="/chess-challenge/"><img src="images/thumbs/finish-it.jpg" width="800" height="500" loading="lazy" alt="Final position of a World Championship game, ready to play on"></a>
-                            <h4><a href="/chess-challenge/">Finish It</a></h4>
-                            <p>Take over a World Chess Championship game at the moment the loser resigned, and try to checkmate Stockfish from there.</p>
-                            <p class="meta">JavaScript · 2026</p>
-                            <p class="go"><a href="/chess-challenge/">Open</a><a href="https://github.com/healta/chess-challenge">Code</a></p>
-                        </article>
+        <section class="group" id="games">
+            <h3>Games and simulations</h3>
+            <div class="cards">
+                <article class="card" id="finish-it">
+                    <a class="thumb" tabindex="-1" href="/chess-challenge/"><img src="images/thumbs/finish-it.jpg" width="800" height="500" loading="lazy" alt="Final position of a World Championship game, ready to play on"></a>
+                    <h4><a href="/chess-challenge/">Finish It</a></h4>
+                    <p>Take over a World Chess Championship game at the moment the loser resigned, and try to checkmate Stockfish from there.</p>
+                    <p class="meta">JavaScript · 2026</p>
+                    <p class="go"><a href="/chess-challenge/" aria-label="Open Finish It">Open</a><a href="https://github.com/healta/chess-challenge" aria-label="Code for Finish It">Code</a></p>
+                </article>
 
-                        <article class="card" id="conway">
-                            <a class="thumb" href="projects/conway.html"><img src="images/thumbs/conway.jpg" width="800" height="500" loading="lazy" alt="Game of Life cells"></a>
-                            <h4><a href="projects/conway.html">Game of Life</a></h4>
-                            <p>Conway's cellular automaton with rule presets, your own rules, zoom and big grids.</p>
-                            <p class="meta">JavaScript · 2023</p>
-                            <p class="go"><a href="projects/conway.html">Open</a></p>
-                        </article>
+                <article class="card" id="conway">
+                    <a class="thumb" tabindex="-1" href="projects/conway.html"><img src="images/thumbs/conway.jpg" width="800" height="500" loading="lazy" alt="Game of Life cells"></a>
+                    <h4><a href="projects/conway.html">Game of Life</a></h4>
+                    <p>Conway's cellular automaton with rule presets, your own rules, zoom and big grids.</p>
+                    <p class="meta">JavaScript · 2023</p>
+                    <p class="go"><a href="projects/conway.html" aria-label="Open Game of Life">Open</a></p>
+                </article>
 
-                        <article class="card" id="maze">
-                            <a class="thumb" href="projects/maze.html"><img src="images/thumbs/maze.jpg" width="800" height="500" loading="lazy" alt="A maze being solved"></a>
-                            <h4><a href="projects/maze.html">Maze generator and solver</a></h4>
-                            <p>Three ways to build a maze and three ways to solve it, step by step.</p>
-                            <p class="meta">JavaScript · 2022</p>
-                            <p class="go"><a href="projects/maze.html">Open</a></p>
-                        </article>
+                <article class="card" id="particles">
+                    <a class="thumb" tabindex="-1" href="projects/particles.html"><img src="images/thumbs/particles.jpg" width="800" height="500" loading="lazy" alt="Clusters of coloured particles"></a>
+                    <h4><a href="projects/particles.html">Particles</a></h4>
+                    <p>Coloured particles that attract or repel each other by rules you set.</p>
+                    <p class="meta">JavaScript · 2022</p>
+                    <p class="go"><a href="projects/particles.html" aria-label="Open Particles">Open</a></p>
+                </article>
 
-                        <article class="card" id="sorting">
-                            <a class="thumb" href="projects/sorting.html"><img src="images/thumbs/sorting.jpg" width="800" height="500" loading="lazy" alt="Bars being sorted"></a>
-                            <h4><a href="projects/sorting.html">Sorting algorithms</a></h4>
-                            <p>Watch six sorting algorithms work through an array. Bogosort included, for fun.</p>
-                            <p class="meta">JavaScript · 2022</p>
-                            <p class="go"><a href="projects/sorting.html">Open</a></p>
-                        </article>
+                <article class="card" id="polyrhythm">
+                    <a class="thumb" tabindex="-1" href="projects/polyrhythm.html"><img src="images/thumbs/polyrhythm.jpg" width="800" height="500" loading="lazy" alt="Dots on a circle"></a>
+                    <h4><a href="projects/polyrhythm.html">Polyrhythm</a></h4>
+                    <p>Dots circling at different speeds, each playing a note as it comes round. Turn the sound on.</p>
+                    <p class="meta">JavaScript · 2022</p>
+                    <p class="go"><a href="projects/polyrhythm.html" aria-label="Open Polyrhythm">Open</a></p>
+                </article>
+            </div>
+        </section>
 
-                        <article class="card" id="particles">
-                            <a class="thumb" href="projects/particles.html"><img src="images/thumbs/particles.jpg" width="800" height="500" loading="lazy" alt="Clusters of coloured particles"></a>
-                            <h4><a href="projects/particles.html">Particles</a></h4>
-                            <p>Coloured particles that attract or repel each other by rules you set.</p>
-                            <p class="meta">JavaScript · 2022</p>
-                            <p class="go"><a href="projects/particles.html">Open</a></p>
-                        </article>
+        <section class="group" id="algorithms">
+            <h3>Algorithms</h3>
+            <div class="cards">
+                <article class="card" id="sorting">
+                    <a class="thumb" tabindex="-1" href="projects/sorting.html"><img src="images/thumbs/sorting.jpg" width="800" height="500" loading="lazy" alt="Bars being sorted"></a>
+                    <h4><a href="projects/sorting.html">Sorting algorithms</a></h4>
+                    <p>Watch six sorting algorithms work through an array. Bogosort included, for fun.</p>
+                    <p class="meta">JavaScript · 2022</p>
+                    <p class="go"><a href="projects/sorting.html" aria-label="Open Sorting algorithms">Open</a></p>
+                </article>
 
-                        <article class="card" id="eca">
-                            <a class="thumb" href="projects/eca.html"><img src="images/thumbs/eca.jpg" width="800" height="500" loading="lazy" alt="Rule 30 pattern"></a>
-                            <h4><a href="projects/eca.html">Elementary cellular automata</a></h4>
-                            <p>All 256 of Wolfram's one-dimensional rules. The picture is rule 30.</p>
-                            <p class="meta">JavaScript · 2022</p>
-                            <p class="go"><a href="projects/eca.html">Open</a></p>
-                        </article>
+                <article class="card" id="maze">
+                    <a class="thumb" tabindex="-1" href="projects/maze.html"><img src="images/thumbs/maze.jpg" width="800" height="500" loading="lazy" alt="A maze being solved"></a>
+                    <h4><a href="projects/maze.html">Maze generator and solver</a></h4>
+                    <p>Three ways to build a maze and three ways to solve it, step by step.</p>
+                    <p class="meta">JavaScript · 2022</p>
+                    <p class="go"><a href="projects/maze.html" aria-label="Open Maze generator and solver">Open</a></p>
+                </article>
 
-                        <article class="card" id="polyrhythm">
-                            <a class="thumb" href="projects/polyrhythm.html"><img src="images/thumbs/polyrhythm.jpg" width="800" height="500" loading="lazy" alt="Dots on a circle"></a>
-                            <h4><a href="projects/polyrhythm.html">Polyrhythm</a></h4>
-                            <p>Dots circling at different speeds, each playing a note as it comes round. Turn the sound on.</p>
-                            <p class="meta">JavaScript · 2022</p>
-                            <p class="go"><a href="projects/polyrhythm.html">Open</a></p>
-                        </article>
+                <article class="card" id="eca">
+                    <a class="thumb" tabindex="-1" href="projects/eca.html"><img src="images/thumbs/eca.jpg" width="800" height="500" loading="lazy" alt="Rule 30 pattern"></a>
+                    <h4><a href="projects/eca.html">Elementary cellular automata</a></h4>
+                    <p>All 256 of Wolfram's one-dimensional rules. The picture is rule 30.</p>
+                    <p class="meta">JavaScript · 2022</p>
+                    <p class="go"><a href="projects/eca.html" aria-label="Open Elementary cellular automata">Open</a></p>
+                </article>
 
-                        <article class="card" id="tsp">
-                            <a class="thumb" href="projects/tsp.html"><img src="images/thumbs/tsp.jpg" width="800" height="500" loading="lazy" alt="Cities joined into a tour"></a>
-                            <h4><a href="projects/tsp.html">Travelling salesman</a></h4>
-                            <p>Click to place cities, join them into a tour and try to shorten it. An early experiment.</p>
-                            <p class="meta">JavaScript · 2022</p>
-                            <p class="go"><a href="projects/tsp.html">Open</a></p>
-                        </article>
-                    </div>
-                </div>
+                <article class="card" id="tsp">
+                    <a class="thumb" tabindex="-1" href="projects/tsp.html"><img src="images/thumbs/tsp.jpg" width="800" height="500" loading="lazy" alt="Cities joined into a tour"></a>
+                    <h4><a href="projects/tsp.html">Travelling salesman</a></h4>
+                    <p>Click to place cities, join them into a tour and try to shorten it. An early experiment.</p>
+                    <p class="meta">JavaScript · 2022</p>
+                    <p class="go"><a href="projects/tsp.html" aria-label="Open Travelling salesman">Open</a></p>
+                </article>
             </div>
         </section>
     </main>
 
     <footer>
-        <div class="wrap">
-            Dimitar Dimitrov · Tartu, Estonia ·
-            <a href="mailto:dimitar.vasilev.dimitrov95@gmail.com">dimitar.vasilev.dimitrov95@gmail.com</a> ·
-            <a href="Dimitar_Dimitrov_CV.pdf">CV (PDF)</a> ·
-            <a href="https://github.com/healta">GitHub</a> ·
-            <a href="https://linkedin.com/in/dimitar-vasilev-dimitrov">LinkedIn</a>
-        </div>
+        <span>Dimitar Dimitrov, Tartu, Estonia</span>
+        <a href="mailto:dimitar.vasilev.dimitrov95@gmail.com">dimitar.vasilev.dimitrov95@gmail.com</a>
+        <a class="cv" href="Dimitar_Dimitrov_CV.pdf">CV (PDF)</a>
+        <a href="https://github.com/healta">GitHub</a>
+        <a href="https://linkedin.com/in/dimitar-vasilev-dimitrov">LinkedIn</a>
     </footer>
+
+    <script src="js/engine.js"></script>
 </body>
 
 </html>
