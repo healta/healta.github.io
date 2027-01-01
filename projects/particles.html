@@ -10,389 +10,212 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
     <!-- Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/glass.css">
     <link rel="stylesheet" href="../css/styles.css">
 
     <style>
-        .particles-layout {
-            display: grid;
-            grid-template-columns: 1fr 380px;
-            gap: 1.5rem;
-            padding: 1.5rem;
-            min-height: 100vh;
-            padding-top: 80px;
-        }
-
-        @media (max-width: 1024px) {
-            .particles-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .canvas-wrapper {
-            background: #111;
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-            position: relative;
+        :root {
+            --side: 380px;
         }
 
         #particles-canvas {
-            display: block;
             width: 100%;
             height: 100%;
         }
 
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            max-height: calc(100vh - 110px);
-            overflow-y: auto;
-        }
-
-        .panel {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-        }
-
-        .panel-header {
-            padding: 1rem 1.25rem;
-            border-bottom: 1px solid var(--border-subtle);
+        .playback {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            gap: 8px;
         }
 
-        .panel-title {
-            font-size: 0.875rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+        .stats {
+            grid-template-columns: repeat(3, 1fr);
+            margin-top: 14px;
         }
 
-        .panel-title i {
-            color: var(--accent-primary);
-        }
-
-        .panel-body {
-            padding: 1.25rem;
-        }
-
-        .control-row {
-            margin-bottom: 1rem;
-        }
-
-        .control-row:last-child {
-            margin-bottom: 0;
-        }
-
-        .control-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.5rem;
-            display: block;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .btn-group .btn {
-            flex: 1;
-        }
-
-        /* Particle group card */
         .group-list {
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
+            gap: 10px;
+            margin-bottom: 12px;
         }
 
         .group-card {
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: 1rem;
-            transition: all 0.2s ease;
+            padding: 12px 14px 14px;
+            border-radius: 18px;
+            background: var(--g-well);
         }
 
-        .group-card:hover {
-            border-color: var(--border-light);
+        .group-header, .group-color {
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .group-header {
-            display: flex;
-            align-items: center;
             justify-content: space-between;
-            margin-bottom: 0.75rem;
+            margin-bottom: 8px;
         }
 
-        .group-color {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .color-preview {
-            width: 24px;
-            height: 24px;
-            border-radius: var(--radius-sm);
-            border: 2px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .color-picker {
-            opacity: 0;
-            position: absolute;
-            width: 24px;
-            height: 24px;
-            cursor: pointer;
+        .group-name {
+            font-weight: 500;
         }
 
         .color-wrapper {
             position: relative;
-            width: 24px;
-            height: 24px;
+            width: 26px;
+            height: 26px;
         }
 
-        .group-name {
-            font-size: 0.875rem;
-            font-weight: 500;
+        .color-preview {
+            height: 100%;
+            border-radius: 9px;
+            box-shadow: inset 0 0 0 2px rgb(255 255 255 / .6), 0 1px 3px rgb(28 46 86 / .3);
+        }
+
+        .color-picker {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .color-wrapper:focus-within .color-preview {
+            outline: 3px solid rgb(37 125 224 / .7);
+            outline-offset: 2px;
         }
 
         .remove-group {
+            width: 36px;
+            height: 36px;
+            border: 0;
+            border-radius: 50%;
+            color: var(--g-ink2);
             background: none;
-            border: none;
-            color: var(--text-muted);
             cursor: pointer;
-            padding: 0.25rem;
-            transition: color 0.2s;
         }
 
         .remove-group:hover {
-            color: var(--highlight-rose);
+            color: #c22f2f;
+            background: rgb(255 255 255 / .7);
+        }
+
+        @media (pointer: coarse) {
+            .remove-group { width: 44px; height: 44px; }
+            .color-picker { inset: -9px; width: calc(100% + 18px); height: calc(100% + 18px); }
         }
 
         .group-controls {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
-        }
-
-        .mini-control {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
+            gap: 10px;
         }
 
         .mini-label {
-            font-size: 0.6875rem;
-            color: var(--text-muted);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 14px;
+            color: var(--g-ink2);
         }
 
-        .mini-input {
-            width: 100%;
-            padding: 0.375rem 0.5rem;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            color: var(--text-primary);
-            font-size: 0.8125rem;
-            font-family: inherit;
-        }
-
-        .mini-input:focus {
-            outline: none;
-            border-color: var(--accent-primary);
+        .mini-input[type="number"] {
+            min-height: 40px;
+            background: rgb(255 255 255 / .75);
         }
 
         .add-group-btn {
             width: 100%;
-            padding: 0.75rem;
-            background: var(--bg-tertiary);
-            border: 1px dashed var(--border-light);
-            border-radius: var(--radius-lg);
-            color: var(--text-muted);
-            font-family: inherit;
-            font-size: 0.875rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .add-group-btn:hover {
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-            background: rgba(110, 168, 232, 0.1);
-        }
-
-        .play-btn {
-            width: 48px;
-            height: 48px;
-            background: var(--accent-gradient);
-            border: none;
-            border-radius: var(--radius-full);
-            color: white;
-            font-size: 1.25rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .play-btn:hover {
-            transform: scale(1.1);
-        }
-
-        .ctrl-btn {
-            width: 40px;
-            height: 40px;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            color: var(--text-secondary);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .ctrl-btn:hover {
-            background: var(--bg-glass);
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-        .stats-row {
-            display: flex;
-            gap: 1rem;
-            padding: 0.75rem 0;
-            border-top: 1px solid var(--border-subtle);
-            margin-top: 0.75rem;
-        }
-
-        .stat {
-            flex: 1;
-            text-align: center;
-        }
-
-        .stat-value {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--accent-primary);
-        }
-
-        .stat-label {
-            font-size: 0.6875rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
         }
     </style>
 </head>
 
-<body>
+<body class="g-light">
     <!-- Navigation -->
-    <nav class="nav">
-        <div class="container nav-container">
-            <a href="../index.html" class="nav-brand">
-                <i class="fa-solid fa-arrow-left" style="margin-right: 0.5rem;"></i> Dimitar Dimitrov
-            </a>
-            <span style="color: var(--text-secondary);">Particle Simulation</span>
-        </div>
-    </nav>
+    <header class="nav glass">
+        <a href="../index.html" class="nav-brand"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>Dimitar Dimitrov</span></a>
+        <h1 class="nav-title">Particle Simulation</h1>
+    </header>
 
-    <div class="particles-layout">
-        <!-- Canvas -->
-        <div class="canvas-wrapper">
-            <canvas id="particles-canvas"></canvas>
-        </div>
+    <!-- Canvas -->
+    <div class="stage">
+        <canvas id="particles-canvas"></canvas>
+    </div>
 
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <!-- Playback Panel -->
-            <div class="panel">
-                <div class="panel-header">
-                    <span class="panel-title"><i class="fa-solid fa-play"></i> Controls</span>
-                </div>
-                <div class="panel-body">
-                    <div class="control-row" style="display: flex; gap: 0.5rem; align-items: center;">
-                        <button class="play-btn" id="play-btn" title="Play/Pause">
-                            <i class="fa-solid fa-pause" id="play-icon"></i>
-                        </button>
-                        <button class="ctrl-btn" id="reset-btn" title="Reset">
-                            <i class="fa-solid fa-rotate-right"></i>
-                        </button>
-                        <button class="ctrl-btn" id="randomize-btn" title="Randomize">
-                            <i class="fa-solid fa-shuffle"></i>
-                        </button>
-                        <button class="ctrl-btn" id="clear-btn" title="Clear All">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-
-                    <div class="stats-row">
-                        <div class="stat">
-                            <div class="stat-value" id="particle-count">0</div>
-                            <div class="stat-label">Particles</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-value" id="group-count">0</div>
-                            <div class="stat-label">Groups</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-value" id="fps">60</div>
-                            <div class="stat-label">FPS</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Particle Groups Panel -->
-            <div class="panel">
-                <div class="panel-header">
-                    <span class="panel-title"><i class="fa-solid fa-atom"></i> Particle Groups</span>
-                </div>
-                <div class="panel-body">
-                    <div class="group-list" id="group-list">
-                        <!-- Groups will be added here dynamically -->
-                    </div>
-
-                    <button class="add-group-btn" id="add-group-btn">
-                        <i class="fa-solid fa-plus"></i> Add Particle Group
+    <!-- Sidebar -->
+    <div class="sidebar glass">
+        <!-- Playback Panel -->
+        <div class="panel">
+            <h2 class="panel-title"><i class="fa-solid fa-play"></i> Controls</h2>
+            <div class="panel-body">
+                <div class="playback">
+                    <button class="play-btn" id="play-btn" title="Play/Pause">
+                        <i class="fa-solid fa-pause" id="play-icon"></i>
+                    </button>
+                    <button class="ctrl-btn icon" id="reset-btn" title="Reset">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                    <button class="ctrl-btn icon" id="randomize-btn" title="Randomize">
+                        <i class="fa-solid fa-shuffle"></i>
+                    </button>
+                    <button class="ctrl-btn icon" id="clear-btn" title="Clear All">
+                        <i class="fa-solid fa-trash"></i>
                     </button>
                 </div>
-            </div>
 
-            <!-- Global Settings Panel -->
-            <div class="panel">
-                <div class="panel-header">
-                    <span class="panel-title"><i class="fa-solid fa-sliders"></i> Global Settings</span>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value" id="particle-count">0</div>
+                        <div class="stat-label">Particles</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="group-count">0</div>
+                        <div class="stat-label">Groups</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="fps">60</div>
+                        <div class="stat-label">FPS</div>
+                    </div>
                 </div>
-                <div class="panel-body">
-                    <div class="control-row">
-                        <label class="control-label">Friction (0 = none, 1 = max)</label>
-                        <input type="range" id="friction" class="range-slider" min="0" max="100" value="5">
-                    </div>
+            </div>
+        </div>
 
-                    <div class="control-row">
-                        <label class="control-label">Force Strength</label>
-                        <input type="range" id="force-strength" class="range-slider" min="1" max="100" value="50">
-                    </div>
+        <!-- Particle Groups Panel -->
+        <div class="panel">
+            <h2 class="panel-title"><i class="fa-solid fa-atom"></i> Particle Groups</h2>
+            <div class="panel-body">
+                <div class="group-list" id="group-list">
+                    <!-- Groups will be added here dynamically -->
+                </div>
 
-                    <div class="control-row">
-                        <label class="control-label">Trail Effect</label>
-                        <input type="range" id="trail" class="range-slider" min="0" max="100" value="20">
-                    </div>
+                <button class="ctrl-btn add-group-btn" id="add-group-btn">
+                    <i class="fa-solid fa-plus"></i> Add Particle Group
+                </button>
+            </div>
+        </div>
+
+        <!-- Global Settings Panel -->
+        <div class="panel">
+            <h2 class="panel-title"><i class="fa-solid fa-sliders"></i> Global Settings</h2>
+            <div class="panel-body">
+                <div class="control-row">
+                    <label class="control-label">Friction (0 = none, 1 = max)</label>
+                    <input type="range" id="friction" class="range-slider" min="0" max="100" value="5">
+                </div>
+
+                <div class="control-row">
+                    <label class="control-label">Force Strength</label>
+                    <input type="range" id="force-strength" class="range-slider" min="1" max="100" value="50">
+                </div>
+
+                <div class="control-row">
+                    <label class="control-label">Trail Effect</label>
+                    <input type="range" id="trail" class="range-slider" min="0" max="100" value="20">
                 </div>
             </div>
         </div>
@@ -419,8 +242,8 @@
 
         // Colors for new groups
         const colors = [
-            '#ef4444', '#f97316', '#eab308', '#22c55e', '#14b8a6',
-            '#06b6d4', '#3b82f6', '#6366f1', '#8b5cf6', '#d946ef', '#ec4899'
+            '#e03a3a', '#f47230', '#d99a06', '#1fa35a', '#0f9d8e',
+            '#0694b0', '#1f6ccf', '#5457e0', '#7c4be8', '#c531dd', '#dd3385'
         ];
 
         function resizeCanvas() {
@@ -591,9 +414,11 @@
 
         function animate() {
             if (isPlaying) {
-                // Semi-transparent background for trails
-                ctx.fillStyle = `rgba(17, 17, 17, ${1 - trailAlpha})`;
+                // Fade what was drawn before, so that the particles leave trails
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.fillStyle = `rgba(0, 0, 0, ${1 - trailAlpha})`;
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.globalCompositeOperation = 'source-over';
 
                 calculateForces();
 
@@ -639,7 +464,7 @@
               </div>
               <span class="group-name">Group ${index + 1}</span>
             </div>
-            <button class="remove-group" data-index="${index}">
+            <button class="remove-group" title="Remove group" data-index="${index}">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
@@ -731,9 +556,9 @@
         window.addEventListener('resize', resizeCanvas);
 
         // Create some initial groups
-        createGroup('#ef4444', 40, 5, 150);
-        createGroup('#3b82f6', 40, 4, 120);
-        createGroup('#22c55e', 30, 6, 100);
+        createGroup('#f47230', 40, 5, 150);
+        createGroup('#1f6ccf', 40, 4, 120);
+        createGroup('#1fa35a', 30, 6, 100);
 
         // UI Event Listeners
         document.getElementById('play-btn').addEventListener('click', () => {
@@ -766,6 +591,7 @@
         // Start animation
         animate();
     </script>
+    <script src="../js/glass.js"></script>
 </body>
 
 </html>

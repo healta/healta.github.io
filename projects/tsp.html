@@ -10,146 +10,105 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
     <!-- Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/glass.css">
     <link rel="stylesheet" href="../css/styles.css">
 
     <style>
         .tsp-layout {
-            padding: 1.5rem;
-            padding-top: 80px;
-            min-height: 100vh;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: calc(2 * var(--gap) + 62px) var(--gap) var(--gap);
         }
 
         .tsp-header {
-            margin-bottom: 1.5rem;
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
+            gap: 12px;
+            margin: 0 8px 18px;
         }
 
         .tsp-title {
-            font-size: 1.25rem;
-            color: var(--text-primary);
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.25;
         }
 
         .tsp-controls {
             display: flex;
-            gap: 0.75rem;
-            align-items: center;
-        }
-
-        .ctrl-btn {
-            padding: 0.625rem 1rem;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            color: var(--text-secondary);
-            font-family: inherit;
-            font-size: 0.875rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .ctrl-btn:hover {
-            background: var(--bg-glass);
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-        .ctrl-btn.primary {
-            background: var(--accent-gradient);
-            border: none;
-            color: white;
-        }
-
-        .ctrl-btn.primary:hover {
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .canvas-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .canvas-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0 16px;
+            padding: 14px 20px 0;
+        }
+
+        .canvas-title {
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .canvas-stat {
+            font-variant-numeric: tabular-nums;
+            color: var(--g-accent);
+        }
+
+        .canvas-body {
+            padding: 12px;
+            aspect-ratio: 16 / 10;
+        }
+
+        .canvas-body canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 14px;
+            background: #f1f5fc;
+            cursor: crosshair;
+        }
+
+        .info-panel {
+            margin-top: 18px;
+            padding: 18px 22px;
+        }
+
+        .info-panel .info-text {
+            max-width: 70em;
         }
 
         @media (max-width: 1024px) {
             .canvas-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
-        }
-
-        .canvas-card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-        }
-
-        .canvas-header {
-            padding: 0.75rem 1rem;
-            border-bottom: 1px solid var(--border-subtle);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .canvas-title {
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-        }
-
-        .canvas-stat {
-            font-size: 0.75rem;
-            color: var(--accent-primary);
-            font-family: var(--font-mono);
-        }
-
-        .canvas-body {
-            padding: 1rem;
-            aspect-ratio: 16/10;
-        }
-
-        .canvas-body canvas {
-            width: 100%;
-            height: 100%;
-            cursor: crosshair;
-            border-radius: var(--radius-md);
-        }
-
-        .info-panel {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-xl);
-            padding: 1.25rem;
-            margin-top: 1.5rem;
-        }
-
-        .info-text {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
         }
     </style>
 </head>
 
-<body>
+<body class="g-light">
     <!-- Navigation -->
-    <nav class="nav">
-        <div class="container nav-container">
-            <a href="../index.html" class="nav-brand">
-                <i class="fa-solid fa-arrow-left" style="margin-right: 0.5rem;"></i> Dimitar Dimitrov
-            </a>
-            <span style="color: var(--text-secondary);">Travelling Salesman Problem</span>
-        </div>
-    </nav>
+    <header class="nav glass">
+        <a href="../index.html" class="nav-brand"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>Dimitar Dimitrov</span></a>
+        <h1 class="nav-title">Travelling Salesman Problem</h1>
+    </header>
 
     <div class="tsp-layout">
         <div class="tsp-header">
-            <h1 class="tsp-title">Click on any canvas to add cities, then press Calculate</h1>
+            <h2 class="tsp-title">Click on any canvas to add cities, then press Calculate</h2>
             <div class="tsp-controls">
                 <button class="ctrl-btn primary" id="calculate_cities">
                     <i class="fa-solid fa-play"></i> Calculate
@@ -161,7 +120,7 @@
         </div>
 
         <div class="canvas-grid">
-            <div class="canvas-card">
+            <div class="canvas-card sheet">
                 <div class="canvas-header">
                     <span class="canvas-title">Visualization 1</span>
                     <span class="canvas-stat" id="tour1">Distance: --</span>
@@ -171,7 +130,7 @@
                 </div>
             </div>
 
-            <div class="canvas-card">
+            <div class="canvas-card sheet">
                 <div class="canvas-header">
                     <span class="canvas-title">Visualization 2</span>
                     <span class="canvas-stat" id="tour2">Distance: --</span>
@@ -181,7 +140,7 @@
                 </div>
             </div>
 
-            <div class="canvas-card">
+            <div class="canvas-card sheet">
                 <div class="canvas-header">
                     <span class="canvas-title">Visualization 3</span>
                     <span class="canvas-stat" id="tour3">Distance: --</span>
@@ -191,7 +150,7 @@
                 </div>
             </div>
 
-            <div class="canvas-card">
+            <div class="canvas-card sheet">
                 <div class="canvas-header">
                     <span class="canvas-title">Visualization 4</span>
                     <span class="canvas-stat" id="tour4">Distance: --</span>
@@ -202,7 +161,7 @@
             </div>
         </div>
 
-        <div class="info-panel">
+        <div class="info-panel sheet">
             <p class="info-text">
                 <strong>The Travelling Salesman Problem (TSP)</strong> asks: given a list of cities and
                 distances between them, what is the shortest possible route visiting each city exactly once
@@ -227,8 +186,8 @@
         function resizeCanvases() {
             canvases.forEach(c => {
                 const rect = c.canvas.parentElement.getBoundingClientRect();
-                c.canvas.width = rect.width - 32;
-                c.canvas.height = rect.height - 32;
+                c.canvas.width = rect.width - 24;
+                c.canvas.height = rect.height - 24;
                 c.ctx = c.canvas.getContext('2d');
                 redraw(c);
             });
@@ -239,14 +198,13 @@
             const arr = c.array;
 
             // Clear
-            ctx.fillStyle = '#12121a';
-            ctx.fillRect(0, 0, c.canvas.width, c.canvas.height);
+            ctx.clearRect(0, 0, c.canvas.width, c.canvas.height);
 
             if (arr.length === 0) return;
 
             // Draw connections
             if (started && arr.length > 1) {
-                ctx.strokeStyle = '#22c55e';
+                ctx.strokeStyle = '#5b9be6';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
 
@@ -264,14 +222,14 @@
 
             // Draw cities
             arr.forEach((city, i) => {
-                ctx.fillStyle = i === 0 ? '#ef4444' : '#6ea8e8';
+                ctx.fillStyle = i === 0 ? '#f47230' : '#0a60c2';
                 ctx.beginPath();
                 ctx.arc(city[0], city[1], 6, 0, Math.PI * 2);
                 ctx.fill();
 
                 // Label
-                ctx.fillStyle = 'rgba(255,255,255,0.5)';
-                ctx.font = '10px Inter';
+                ctx.fillStyle = '#4d525c';
+                ctx.font = '500 12px Barlow, "Segoe UI", sans-serif';
                 ctx.fillText(i + 1, city[0] + 8, city[1] + 4);
             });
         }
@@ -350,6 +308,7 @@
         window.addEventListener('resize', resizeCanvases);
         resizeCanvases();
     </script>
+    <script src="../js/glass.js"></script>
 </body>
 
 </html>

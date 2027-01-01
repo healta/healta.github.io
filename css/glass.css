@@ -1,0 +1,78 @@
+/*
+ * The glass look shared by all my pages: white glass that floats above the page and bends what passes beneath it,
+ * white sheets for the content, and a soft blue and orange light behind everything.
+ * Colours follow the page's own color-scheme, so a page with a dark theme gets dark glass.
+ * js/glass.js adds the bending at the edges in browsers that can do it; elsewhere the glass blurs.
+ */
+
+:root {
+    --g-ink: light-dark(#1b1d22, #eceff5);
+    --g-ink2: light-dark(#4d525c, #b6bdca);
+    --g-ink3: light-dark(#646974, #98a0af);
+    --g-accent: light-dark(#0a60c2, #86b9f6);
+    --g-accent-bg: light-dark(rgb(37 125 224 / .13), rgb(96 160 240 / .2));
+    --g-solid: linear-gradient(180deg, #2475d8, #0a60c2);
+    --g-solid-hover: linear-gradient(180deg, #1d6ccd, #0857b2);
+    --g-solid-edge: inset 0 1px .5px rgb(255 255 255 / .55), inset 0 -8px 12px -8px rgb(130 195 255 / .65), 0 4px 14px -3px rgb(10 96 194 / .5);
+
+    --g-ground: light-dark(#f3f6fb, #10141c);
+    --g-sheet: light-dark(#fff, #1a202c);
+    --g-well: light-dark(rgb(88 104 138 / .12), rgb(160 182 224 / .13));
+    --g-hover: light-dark(rgb(52 78 128 / .075), rgb(160 182 224 / .1));
+    --g-line: light-dark(rgb(38 58 98 / .11), rgb(180 200 235 / .13));
+    --g-line2: light-dark(rgb(38 58 98 / .22), rgb(180 200 235 / .26));
+
+    /* the material: its body, its bright rim, and its shadow */
+    --g-fill: linear-gradient(180deg, light-dark(rgb(255 255 255 / .7), rgb(56 66 90 / .66)), light-dark(rgb(255 255 255 / .46), rgb(32 39 55 / .56)));
+    --g-fill-dense: linear-gradient(180deg, light-dark(rgb(255 255 255 / .86), rgb(44 53 73 / .9)), light-dark(rgb(255 255 255 / .78), rgb(30 37 52 / .86)));
+    --g-rim: inset 0 0 0 .5px light-dark(rgb(255 255 255 / .9), rgb(255 255 255 / .16)), inset 1.2px 1.4px .6px -.4px light-dark(#fff, rgb(255 255 255 / .42)), inset -1.2px -1.4px .8px -.6px light-dark(rgb(255 255 255 / .95), rgb(255 255 255 / .28)), inset 0 -10px 18px -13px light-dark(rgb(50 80 140 / .3), rgb(0 0 0 / .4)), inset 0 9px 16px -14px light-dark(rgb(50 80 140 / .2), rgb(255 255 255 / .12));
+    --g-lift: 0 0 0 .5px light-dark(rgb(28 46 86 / .2), rgb(0 0 0 / .5)), 0 1px 3px light-dark(rgb(28 46 86 / .09), rgb(0 0 0 / .3)), 0 10px 30px -6px light-dark(rgb(28 46 86 / .2), rgb(0 0 0 / .5));
+    --g-rest: 0 0 0 .5px light-dark(rgb(28 46 86 / .08), rgb(180 200 235 / .1)), 0 1px 2px rgb(28 46 86 / .03), 0 8px 26px -14px light-dark(rgb(28 46 86 / .18), rgb(0 0 0 / .5));
+    --g-button: var(--g-rim), 0 0 0 .5px light-dark(rgb(28 46 86 / .2), rgb(0 0 0 / .5)), 0 2px 8px -2px light-dark(rgb(28 46 86 / .16), rgb(0 0 0 / .4));
+    --g-button-fill: light-dark(rgb(255 255 255 / .78), rgb(70 82 110 / .6));
+    --g-button-hover: light-dark(#fff, rgb(86 100 132 / .8));
+
+    --g-wash: radial-gradient(58vw 62vh at 4% -8%, light-dark(rgb(37 125 224 / .24), rgb(37 125 224 / .22)), transparent 72%), radial-gradient(46vw 52vh at 102% -6%, light-dark(rgb(244 114 48 / .19), rgb(244 114 48 / .11)), transparent 72%), radial-gradient(52vw 46vh at 62% 112%, light-dark(rgb(37 125 224 / .13), rgb(37 125 224 / .14)), transparent 72%);
+    --g-spring: cubic-bezier(.3, 1.35, .5, 1);
+}
+
+/* the light behind the page stays where it is while the page scrolls */
+.g-light::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--g-wash), var(--g-ground);
+}
+
+.glass {
+    border: 0;
+    background: var(--g-fill);
+    box-shadow: var(--g-rim), var(--g-lift);
+    -webkit-backdrop-filter: blur(12px) saturate(1.8);
+    backdrop-filter: var(--lens, blur(12px)) saturate(1.8);
+}
+
+.sheet {
+    border: 0;
+    border-radius: 24px;
+    background: var(--g-sheet);
+    box-shadow: var(--g-rest);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .glass {
+        background: var(--g-sheet);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .glass,
+    .sheet {
+        border: 1px solid CanvasText;
+        background: Canvas;
+        backdrop-filter: none;
+    }
+}

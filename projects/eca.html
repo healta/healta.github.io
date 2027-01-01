@@ -10,124 +10,47 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
     <!-- Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/glass.css">
     <link rel="stylesheet" href="../css/styles.css">
 
     <style>
-        .eca-layout {
-            display: grid;
-            grid-template-columns: 1fr 320px;
-            gap: 1.5rem;
-            padding: 1.5rem;
-            min-height: 100vh;
-            padding-top: 80px;
-        }
-
-        @media (max-width: 1024px) {
-            .eca-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-
         .canvas-wrapper {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-xl);
-            overflow: auto;
+            position: fixed;
+            inset: calc(2 * var(--gap) + 52px) calc(2 * var(--gap) + var(--side)) var(--gap) var(--gap);
             display: flex;
-            align-items: flex-start;
-            justify-content: center;
-            padding: 1rem;
+            padding: 20px;
+            overflow: auto;
         }
 
         #eca-canvas {
             display: block;
+            flex: none;
+            align-self: flex-start;
+            margin: 0 auto;
         }
 
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .panel {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-        }
-
-        .panel-header {
-            padding: 1rem 1.25rem;
-            border-bottom: 1px solid var(--border-subtle);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .panel-title {
-            font-size: 0.875rem;
+        .rule-number-input[type="number"] {
+            min-height: 60px;
+            font-size: 32px;
             font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .panel-title i {
-            color: var(--accent-primary);
-        }
-
-        .panel-body {
-            padding: 1.25rem;
-        }
-
-        .control-row {
-            margin-bottom: 1rem;
-        }
-
-        .control-row:last-child {
-            margin-bottom: 0;
-        }
-
-        .control-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.5rem;
-            display: block;
-        }
-
-        .rule-number-input {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            font-size: 2rem;
-            font-weight: 700;
             text-align: center;
-            background: var(--bg-tertiary);
-            border: 2px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            color: var(--accent-primary);
-            font-family: var(--font-mono);
-        }
-
-        .rule-number-input:focus {
-            outline: none;
-            border-color: var(--accent-primary);
+            color: var(--g-accent);
         }
 
         .rule-preview {
             display: flex;
-            justify-content: center;
-            gap: 0.25rem;
-            margin-top: 1rem;
-            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: 16px;
         }
 
         .rule-case {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.25rem;
+            gap: 4px;
         }
 
         .rule-pattern {
@@ -135,279 +58,202 @@
             gap: 1px;
         }
 
-        .rule-cell {
-            width: 12px;
-            height: 12px;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-subtle);
-        }
-
-        .rule-cell.on {
-            background: var(--accent-primary);
-            border-color: var(--accent-primary);
+        .rule-cell, .rule-result {
+            width: 11px;
+            height: 11px;
+            border-radius: 3px;
+            background: #fff;
+            box-shadow: inset 0 0 0 1px var(--g-line2);
         }
 
         .rule-result {
-            width: 12px;
-            height: 12px;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-subtle);
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: transform .35s var(--g-spring);
         }
 
-        .rule-result.on {
-            background: var(--accent-primary);
-            border-color: var(--accent-primary);
+        .rule-cell.on, .rule-result.on {
+            background: #1f6ccf;
+            box-shadow: none;
         }
 
         .rule-result:hover {
-            transform: scale(1.2);
-            border-color: var(--accent-secondary);
-        }
-
-        .preset-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.5rem;
-        }
-
-        .preset-btn {
-            padding: 0.5rem;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            color: var(--text-secondary);
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .preset-btn:hover {
-            background: rgba(110, 168, 232, 0.2);
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .ctrl-btn {
-            flex: 1;
-            padding: 0.625rem 1rem;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            color: var(--text-secondary);
-            font-family: inherit;
-            font-size: 0.875rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .ctrl-btn:hover {
-            background: var(--bg-glass);
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-        .ctrl-btn.primary {
-            background: var(--accent-gradient);
-            border: none;
-            color: white;
-        }
-
-        .ctrl-btn.primary:hover {
-        }
-
-        .size-display {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-top: 0.5rem;
-        }
-
-        .info-text {
-            font-size: 0.8125rem;
-            color: var(--text-muted);
-            line-height: 1.5;
+            transform: scale(1.15);
         }
 
         .famous-rules {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.5rem;
-            margin-top: 0.75rem;
+            gap: 8px;
+            margin-bottom: 12px;
         }
 
         .famous-rule {
-            padding: 0.5rem 0.75rem;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            font-size: 0.75rem;
+            padding: 9px 14px;
+            border-radius: 16px;
+            font-size: 15px;
+            line-height: 1.35;
+            background: var(--g-well);
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: background .15s;
         }
 
         .famous-rule:hover {
-            background: rgba(110, 168, 232, 0.15);
-            border-color: var(--accent-primary);
+            background: var(--g-accent-bg);
         }
 
         .famous-rule strong {
-            color: var(--accent-primary);
-            font-family: var(--font-mono);
+            font-weight: 600;
+            color: #0f5fb8;
         }
 
         .famous-rule span {
-            color: var(--text-muted);
             display: block;
-            margin-top: 0.125rem;
+            color: var(--g-ink2);
+        }
+
+        .size-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-variant-numeric: tabular-nums;
+            color: var(--g-ink3);
+        }
+
+        @media (max-width: 1024px) {
+            .canvas-wrapper {
+                position: relative;
+                inset: auto;
+                margin: calc(2 * var(--gap) + 52px) var(--gap) 0;
+                max-height: 70svh;
+            }
+
+            .sidebar {
+                margin-top: var(--gap);
+            }
         }
     </style>
 </head>
 
-<body>
+<body class="g-light">
     <!-- Navigation -->
-    <nav class="nav">
-        <div class="container nav-container">
-            <a href="../index.html" class="nav-brand">
-                <i class="fa-solid fa-arrow-left" style="margin-right: 0.5rem;"></i> Dimitar Dimitrov
-            </a>
-            <span style="color: var(--text-secondary);">Elementary Cellular Automaton</span>
+    <header class="nav glass">
+        <a href="../index.html" class="nav-brand"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>Dimitar Dimitrov</span></a>
+        <h1 class="nav-title">Elementary Cellular Automaton</h1>
+    </header>
+
+    <!-- Canvas -->
+    <div class="canvas-wrapper sheet">
+        <canvas id="eca-canvas"></canvas>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar glass">
+        <!-- Rule Panel -->
+        <div class="panel">
+            <h2 class="panel-title"><i class="fa-solid fa-sliders"></i> Rule</h2>
+            <div class="panel-body">
+                <div class="control-row">
+                    <label class="control-label">Rule Number (0-255)</label>
+                    <input type="number" id="rule-number" class="rule-number-input" value="110" min="0" max="255">
+                </div>
+
+                <div class="rule-preview" id="rule-preview">
+                    <!-- Rule visualization will be generated here -->
+                </div>
+            </div>
         </div>
-    </nav>
 
-    <div class="eca-layout">
-        <!-- Canvas -->
-        <div class="canvas-wrapper">
-            <canvas id="eca-canvas"></canvas>
+        <!-- Famous Rules Panel -->
+        <div class="panel">
+            <h2 class="panel-title"><i class="fa-solid fa-star"></i> Famous Rules</h2>
+            <div class="panel-body">
+                <div class="famous-rules">
+                    <div class="famous-rule" data-rule="30">
+                        <strong>Rule 30</strong>
+                        <span>Chaotic</span>
+                    </div>
+                    <div class="famous-rule" data-rule="90">
+                        <strong>Rule 90</strong>
+                        <span>Sierpiński</span>
+                    </div>
+                    <div class="famous-rule" data-rule="110">
+                        <strong>Rule 110</strong>
+                        <span>Turing complete</span>
+                    </div>
+                    <div class="famous-rule" data-rule="184">
+                        <strong>Rule 184</strong>
+                        <span>Traffic flow</span>
+                    </div>
+                    <div class="famous-rule" data-rule="22">
+                        <strong>Rule 22</strong>
+                        <span>Nested</span>
+                    </div>
+                    <div class="famous-rule" data-rule="126">
+                        <strong>Rule 126</strong>
+                        <span>Complex</span>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="ctrl-btn" id="random-rule">
+                        <i class="fa-solid fa-shuffle"></i> Random
+                    </button>
+                </div>
+            </div>
         </div>
 
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <!-- Rule Panel -->
-            <div class="panel">
-                <div class="panel-header">
-                    <span class="panel-title"><i class="fa-solid fa-sliders"></i> Rule</span>
-                </div>
-                <div class="panel-body">
-                    <div class="control-row">
-                        <label class="control-label">Rule Number (0-255)</label>
-                        <input type="number" id="rule-number" class="rule-number-input" value="110" min="0" max="255">
-                    </div>
-
-                    <div class="rule-preview" id="rule-preview">
-                        <!-- Rule visualization will be generated here -->
+        <!-- Settings Panel -->
+        <div class="panel">
+            <h2 class="panel-title"><i class="fa-solid fa-gear"></i> Settings</h2>
+            <div class="panel-body">
+                <div class="control-row">
+                    <label class="control-label">Width (cells)</label>
+                    <input type="range" id="width-slider" class="range-slider" min="100" max="500" value="300">
+                    <div class="size-display">
+                        <span>100</span>
+                        <span id="width-value">300</span>
+                        <span>500</span>
                     </div>
                 </div>
-            </div>
 
-            <!-- Famous Rules Panel -->
-            <div class="panel">
-                <div class="panel-header">
-                    <span class="panel-title"><i class="fa-solid fa-star"></i> Famous Rules</span>
+                <div class="control-row">
+                    <label class="control-label">Generations</label>
+                    <input type="range" id="gen-slider" class="range-slider" min="50" max="400" value="200">
+                    <div class="size-display">
+                        <span>50</span>
+                        <span id="gen-value">200</span>
+                        <span>400</span>
+                    </div>
                 </div>
-                <div class="panel-body">
-                    <div class="famous-rules">
-                        <div class="famous-rule" data-rule="30">
-                            <strong>Rule 30</strong>
-                            <span>Chaotic</span>
-                        </div>
-                        <div class="famous-rule" data-rule="90">
-                            <strong>Rule 90</strong>
-                            <span>Sierpiński</span>
-                        </div>
-                        <div class="famous-rule" data-rule="110">
-                            <strong>Rule 110</strong>
-                            <span>Turing complete</span>
-                        </div>
-                        <div class="famous-rule" data-rule="184">
-                            <strong>Rule 184</strong>
-                            <span>Traffic flow</span>
-                        </div>
-                        <div class="famous-rule" data-rule="22">
-                            <strong>Rule 22</strong>
-                            <span>Nested</span>
-                        </div>
-                        <div class="famous-rule" data-rule="126">
-                            <strong>Rule 126</strong>
-                            <span>Complex</span>
-                        </div>
-                    </div>
 
-                    <div class="btn-group" style="margin-top: 1rem;">
-                        <button class="ctrl-btn" id="random-rule">
-                            <i class="fa-solid fa-shuffle"></i> Random
-                        </button>
-                    </div>
+                <div class="control-row">
+                    <label class="control-label">Initial Condition</label>
+                    <select id="initial-condition">
+                        <option value="single">Single cell</option>
+                        <option value="random">Random</option>
+                    </select>
+                </div>
+
+                <div class="btn-group">
+                    <button class="ctrl-btn primary" id="generate-btn">
+                        <i class="fa-solid fa-play"></i> Generate
+                    </button>
                 </div>
             </div>
+        </div>
 
-            <!-- Settings Panel -->
-            <div class="panel">
-                <div class="panel-header">
-                    <span class="panel-title"><i class="fa-solid fa-gear"></i> Settings</span>
-                </div>
-                <div class="panel-body">
-                    <div class="control-row">
-                        <label class="control-label">Width (cells)</label>
-                        <input type="range" id="width-slider" class="range-slider" min="100" max="500" value="300">
-                        <div class="size-display">
-                            <span>100</span>
-                            <span id="width-value">300</span>
-                            <span>500</span>
-                        </div>
-                    </div>
-
-                    <div class="control-row">
-                        <label class="control-label">Generations</label>
-                        <input type="range" id="gen-slider" class="range-slider" min="50" max="400" value="200">
-                        <div class="size-display">
-                            <span>50</span>
-                            <span id="gen-value">200</span>
-                            <span>400</span>
-                        </div>
-                    </div>
-
-                    <div class="control-row">
-                        <label class="control-label">Initial Condition</label>
-                        <select id="initial-condition" class="preset-select"
-                            style="width: 100%; padding: 0.5rem; background: var(--bg-tertiary); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-primary);">
-                            <option value="single">Single cell</option>
-                            <option value="random">Random</option>
-                        </select>
-                    </div>
-
-                    <div class="btn-group" style="margin-top: 1rem;">
-                        <button class="ctrl-btn primary" id="generate-btn">
-                            <i class="fa-solid fa-play"></i> Generate
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Info Panel -->
-            <div class="panel">
-                <div class="panel-header">
-                    <span class="panel-title"><i class="fa-solid fa-circle-info"></i> About</span>
-                </div>
-                <div class="panel-body">
-                    <p class="info-text">
-                        Elementary cellular automata are 1D systems where each cell's next state
-                        depends on its current state and its two neighbors. With 8 possible
-                        neighborhood patterns and 2 output states each, there are 2⁸ = 256 possible rules.
-                    </p>
-                </div>
+        <!-- Info Panel -->
+        <div class="panel">
+            <h2 class="panel-title"><i class="fa-solid fa-circle-info"></i> About</h2>
+            <div class="panel-body">
+                <p class="info-text">
+                    Elementary cellular automata are 1D systems where each cell's next state
+                    depends on its current state and its two neighbors. With 8 possible
+                    neighborhood patterns and 2 output states each, there are 2⁸ = 256 possible rules.
+                </p>
             </div>
         </div>
     </div>
@@ -492,10 +338,10 @@
             const bits = getRuleBits(rule);
 
             // Colors
-            ctx.fillStyle = '#12121a';
+            ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            ctx.fillStyle = '#6ea8e8';
+            ctx.fillStyle = '#1f6ccf';
 
             // Draw and evolve
             for (let gen = 0; gen < generations; gen++) {
@@ -566,6 +412,7 @@
         updateRulePreview();
         generate();
     </script>
+    <script src="../js/glass.js"></script>
 </body>
 
 </html>

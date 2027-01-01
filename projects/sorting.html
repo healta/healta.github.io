@@ -10,166 +10,84 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
     <!-- Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/glass.css">
     <link rel="stylesheet" href="../css/styles.css">
 
     <style>
-        .sorting-layout {
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            padding-top: 60px;
+        body {
+            overflow: hidden;
         }
 
-        .canvas-container {
-            flex: 1;
-            background: var(--bg-secondary);
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            padding: 1rem;
-        }
-
-        #sorting-canvas {
-            display: block;
-        }
-
-        .controls-bar {
-            background: var(--bg-secondary);
-            border-top: 1px solid var(--border-subtle);
-            padding: 1rem 2rem;
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .control-group {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .control-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .algorithm-select {
-            padding: 0.5rem 1rem;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            color: var(--text-primary);
-            font-family: inherit;
-            font-size: 0.875rem;
-            cursor: pointer;
-        }
-
-        .algorithm-select:focus {
-            outline: none;
-            border-color: var(--accent-primary);
-        }
-
-        .ctrl-btn {
-            padding: 0.625rem 1rem;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            color: var(--text-secondary);
-            font-family: inherit;
-            font-size: 0.875rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .ctrl-btn:hover {
-            background: var(--bg-glass);
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-        .ctrl-btn.primary {
-            background: var(--accent-gradient);
-            border: none;
-            color: white;
-        }
-
-        .ctrl-btn.primary:hover {
+        .dock input[type="range"] {
+            width: 110px;
         }
 
         .stat-display {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
+            color: var(--g-ink2);
         }
 
         .stat-display span {
-            color: var(--accent-primary);
+            display: inline-block;
+            min-width: 2.6em;
             font-weight: 600;
-            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            color: var(--g-ink);
         }
     </style>
 </head>
 
-<body>
+<body class="g-light">
     <!-- Navigation -->
-    <nav class="nav">
-        <div class="container nav-container">
-            <a href="../index.html" class="nav-brand">
-                <i class="fa-solid fa-arrow-left" style="margin-right: 0.5rem;"></i> Dimitar Dimitrov
-            </a>
-            <span style="color: var(--text-secondary);">Sorting Algorithms</span>
+    <header class="nav glass">
+        <a href="../index.html" class="nav-brand"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>Dimitar Dimitrov</span></a>
+        <h1 class="nav-title">Sorting Algorithms</h1>
+    </header>
+
+    <div class="stage">
+        <canvas id="sorting-canvas"></canvas>
+    </div>
+
+    <div class="dock glass">
+        <div class="control-group">
+            <button class="ctrl-btn primary" id="sort-btn">
+                <i class="fa-solid fa-play"></i> Sort
+            </button>
+            <button class="ctrl-btn" id="reset-btn">
+                <i class="fa-solid fa-shuffle"></i> Shuffle
+            </button>
         </div>
-    </nav>
 
-    <div class="sorting-layout">
-        <div class="canvas-container">
-            <canvas id="sorting-canvas"></canvas>
+        <div class="control-group">
+            <span class="control-label">Algorithm</span>
+            <select id="algorithm" aria-label="Algorithm">
+                <option value="insertion">Insertion Sort</option>
+                <option value="selection">Selection Sort</option>
+                <option value="bubble">Bubble Sort</option>
+                <option value="quick">Quick Sort</option>
+                <option value="merge">Merge Sort</option>
+                <option value="bogo">Bogosort (chaos)</option>
+            </select>
         </div>
 
-        <div class="controls-bar">
-            <div class="control-group">
-                <button class="ctrl-btn primary" id="sort-btn">
-                    <i class="fa-solid fa-play"></i> Sort
-                </button>
-                <button class="ctrl-btn" id="reset-btn">
-                    <i class="fa-solid fa-shuffle"></i> Shuffle
-                </button>
-            </div>
+        <div class="control-group">
+            <span class="control-label">Speed</span>
+            <input type="range" id="speed" class="range-slider" min="1" max="100" value="50">
+        </div>
 
-            <div class="control-group">
-                <span class="control-label">Algorithm</span>
-                <select id="algorithm" class="algorithm-select">
-                    <option value="insertion">Insertion Sort</option>
-                    <option value="selection">Selection Sort</option>
-                    <option value="bubble">Bubble Sort</option>
-                    <option value="quick">Quick Sort</option>
-                    <option value="merge">Merge Sort</option>
-                    <option value="bogo">Bogosort (chaos)</option>
-                </select>
-            </div>
+        <div class="control-group">
+            <span class="control-label">Size</span>
+            <input type="range" id="size" class="range-slider" min="20" max="200" value="100">
+        </div>
 
-            <div class="control-group">
-                <span class="control-label">Speed</span>
-                <input type="range" id="speed" class="range-slider" min="1" max="100" value="50" style="width: 100px;">
-            </div>
+        <div class="stat-display">
+            Comparisons: <span id="comparisons">0</span>
+        </div>
 
-            <div class="control-group">
-                <span class="control-label">Size</span>
-                <input type="range" id="size" class="range-slider" min="20" max="200" value="100" style="width: 100px;">
-            </div>
-
-            <div class="stat-display">
-                Comparisons: <span id="comparisons">0</span>
-            </div>
-
-            <div class="stat-display">
-                Swaps: <span id="swaps">0</span>
-            </div>
+        <div class="stat-display">
+            Swaps: <span id="swaps">0</span>
         </div>
     </div>
 
@@ -184,17 +102,26 @@
         let comparisons = 0;
         let swaps = 0;
         let highlightIndices = [];
+        let foot = 0;
+
+        /* the part of the window between the bar at the top and the one at the bottom */
+        const free = () => ({
+            top: document.querySelector('.nav').getBoundingClientRect().bottom,
+            bottom: document.querySelector('.dock').getBoundingClientRect().top
+        });
 
         function resizeCanvas() {
             const container = canvas.parentElement;
-            canvas.width = container.clientWidth - 32;
-            canvas.height = container.clientHeight - 32;
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+            // the bars stand behind the glass at the bottom and begin to differ above it
+            foot = canvas.height - free().bottom + 10;
             generateArray();
         }
 
         function generateArray() {
             array = [];
-            const maxHeight = canvas.height - 20;
+            const maxHeight = Math.max(40, canvas.height - foot - free().top - 30);
             for (let i = 0; i < arraySize; i++) {
                 array.push(Math.floor(Math.random() * maxHeight) + 10);
             }
@@ -205,25 +132,28 @@
         }
 
         function draw() {
-            ctx.fillStyle = '#12121a';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            const barWidth = canvas.width / array.length;
+            const barWidth = (canvas.width - 28) / array.length;
+            const gap = Math.min(2, barWidth * 0.25);
 
             array.forEach((val, i) => {
-                let color = '#6ea8e8';
+                let color = '#2f7bdb';
 
                 if (highlightIndices.includes(i)) {
-                    color = '#ef4444';
+                    color = '#f47230';
                 }
 
                 ctx.fillStyle = color;
-                ctx.fillRect(
-                    i * barWidth + 1,
-                    canvas.height - val,
-                    barWidth - 2,
-                    val
+                ctx.beginPath();
+                ctx.roundRect(
+                    14 + i * barWidth + gap / 2,
+                    canvas.height - foot - val,
+                    barWidth - gap,
+                    foot + val,
+                    [Math.min(5, (barWidth - gap) / 2), Math.min(5, (barWidth - gap) / 2), 0, 0]
                 );
+                ctx.fill();
             });
         }
 
@@ -470,6 +400,7 @@
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
     </script>
+    <script src="../js/glass.js"></script>
 </body>
 
 </html>

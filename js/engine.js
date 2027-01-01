@@ -1,7 +1,7 @@
 /* The moving board behind the title: sources feed one engine, which turns loose bits into even rows and sends them to storage. */
 /* ---- The stage: two sharp canvases (the board that stands still, the bits that move) and a clock that stops when it should.
       stage({ warm, build(w, h, keep, phone, left), still(ctx), step(dt), draw(ctx) })
-      keep are the areas that must stay empty, first the one round the words, then the links; left is where the words begin; warm is how many seconds the board has already been running when the page opens */
+      keep are the areas that must stay empty, first the one round the words, then the links; left is where the pane of glass begins; warm is how many seconds the board has already been running when the page opens */
 function stage(o) {
     const cv = document.querySelector(".hero canvas"), g = cv.getContext("2d"), back = cv.cloneNode(), bg = back.getContext("2d"), btn = document.querySelector(".hold"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     cv.before(back);
@@ -20,10 +20,12 @@ function stage(o) {
     };
     const build = (s = o.warm) => {
         const phone = isPhone();
-        const [t] = area(".title", phone ? 60 : 44, phone ? 12 : 26);
+        const [t] = area(".title", phone ? 60 : 44, phone ? 12 : 26), pane = area(".title", 0, 0)[0];
+        /* above and below the words the board may run under the edges of the glass */
+        if (isWide(h) && !phone) t[2] = pane[2] + 20, [, t[1], , t[3]] = area(".words", 0, 26)[0];
         if (phone) t[0] = 0, t[2] = w, t[3] = h;
         else if (t[0] < 190) t[0] = 0;
-        o.build(w, h, [t, ...area(".bar a", 14, 8), ...area(".hold", 14, 4)], phone, area(".title", 0, 0)[0][0]);
+        o.build(w, h, [t, ...area(".bar a", 14, 8), ...area(".hold", 14, 4)], phone, pane[0]);
         bg.setTransform(dpr, 0, 0, dpr, 0, 0);
         bg.clearRect(0, 0, w, h);
         run(s);
@@ -31,7 +33,7 @@ function stage(o) {
         paint();
     };
     const size = () => {
-        const W = cv.clientWidth, H = cv.clientHeight, D = W > 2e3 ? Math.min(2, devicePixelRatio || 1) : 2, k = [W, H, D, ...area(".title", 0, 0)[0].map(Math.round)].join();
+        const W = cv.clientWidth, H = cv.clientHeight, D = W > 2e3 ? Math.min(2, devicePixelRatio || 1) : 2, k = [W, H, D, ...area(".title", 0, 0)[0].map(Math.round), ...area(".words", 0, 0)[0].map(Math.round)].join();
         if (k === key) return;
         key = k;
         w = W;
@@ -94,6 +96,7 @@ const smooth = (x, a = 0, b = 1) => {
     return x * x * (3 - 2 * x);
 };
 const isPhone = () => matchMedia("(max-width:599px), (max-width:900px) and (min-height:481px)").matches;
+const isWide = (h) => h > 480;
 const random = (s) => () => (s = s * 16807 % 2147483647) / 2147483647;
 const white = (a) => `rgba(255,255,255,${a})`;
 /* A trace: its corners in pixels and how far along each corner is */
@@ -509,11 +512,12 @@ const bit = (g, kind, x, y, r, turn = 0, full = false, back = true) => {
     let GAP = 8, E, F, cx, cy, sources, stores, bits, rows, cells, wheels, slots, side, r, t;
     const FORM = { db: "ring", files: "tri", tape: "cross", signal: "wave", server: "dia", queue: "half", bucket: "plus", disk: "box" };
     const col = (c) => cx + (c - 1) * E * 0.28, easy = (a, b, k) => a + (b - a) * smooth(k);
-    /* parts in a row and their way to the engine: one trace each, nested, so that none crosses another. low = the engine is below the parts */
-    const wire = (list, low, far, pitch, n, gap) => {
+    /* parts in a row and their way to the engine: one trace each, nested, so that none crosses another. low = the engine is below the parts;
+       glass = how far down (or up) the traces on the left may come, so that the innermost one passes under the edge of the pane */
+    const wire = (list, low, far, pitch, n, gap, glass) => {
         const y = (p) => low ? p.y + REACH[p.kind][2] * p.s : p.y - REACH[p.kind][0] * p.s, edge = low ? cy - F / 2 : cy + F / 2, L = list.filter((p) => p.x < cx), R = list.filter((p) => p.x >= cx), all = [...L, ...R], pin = Math.min(n > 1 ? 40 : 19, (E - (GAP < 8 ? 16 : 26) - (n - 1) * gap) / Math.max(1, all.length - 1));
         all.forEach((p, i) => {
-            const k = p.x < cx ? L.length - 1 - i : i - L.length - (Math.abs(R[0].x - cx) < 3 ? 1 : 0), x = cx + (i - (all.length - 1) / 2) * pin, G = p.x < cx ? L : R, v = low ? Math.max(...G.map(y)) + far + k * pitch : Math.min(...G.map(y)) - far - k * pitch, off = Math.abs(x - p.x);
+            const k = p.x < cx ? L.length - 1 - i : i - L.length - (Math.abs(R[0].x - cx) < 3 ? 1 : 0), x = cx + (i - (all.length - 1) / 2) * pin, G = p.x < cx ? L : R, last = far + (G.length - 1) * pitch, more = glass && G === L ? Math.max(0, low ? glass - Math.max(...G.map(y)) - last : Math.min(...G.map(y)) - last - glass) : 0, v = low ? Math.max(...G.map(y)) + far + more + k * pitch : Math.min(...G.map(y)) - far - more - k * pitch, off = Math.abs(x - p.x);
             const way = off < 3 ? [[x, y(p)], [x, edge]] : [[p.x, y(p)], [p.x, v], [x, v], [x, edge]];
             p.pin = x;
             p.ways = bus(low ? way : way.reverse(), n, gap, off < 40 ? off / 2.2 : 15);
@@ -525,7 +529,7 @@ const bit = (g, kind, x, y, r, turn = 0, full = false, back = true) => {
         build(w, h, keep, phone, left) {
             r = random(7);
             t = 0;
-            const [tx, ty, tr, tb] = keep[0], wide = !phone && h > 480, few = phone && ty < 320, S = wide ? Math.min(1.25, Math.max(1, w / 1440)) : few ? 0.7 : phone && w >= 600 ? 1.05 : 0.84;
+            const [tx, ty, tr, tb] = keep[0], wide = !phone && isWide(h), few = phone && ty < 320, S = wide ? Math.min(1.25, Math.max(1, w / 1440)) : few ? 0.7 : phone && w >= 600 ? 1.05 : 0.84;
             GAP = few ? 6 : 8;
             let ins, outs;
             if (wide) {
@@ -557,8 +561,8 @@ const bit = (g, kind, x, y, r, turn = 0, full = false, back = true) => {
                 outs = to.map((kind, i) => ({ kind, x: cx + (i / (to.length - 1) - 0.5) * wid * 0.84, y: low - (tab ? 30 : few ? 17 : 19), s: S }));
                 side = [];
             }
-            wire(ins, true, few ? 7 : 20 * S, wide ? Math.min(14, (ty - ins[0].y - 48 * S) / Math.max(1, ins.length - 3)) : few ? 9 : 11, 1, 0);
-            wire(outs, false, few ? 11 : 22 * S, N * GAP + 4, N, GAP);
+            wire(ins, true, few ? 7 : 20 * S, wide ? Math.min(14, (ty - ins[0].y - 48 * S) / Math.max(1, ins.length - 3)) : few ? 9 : 11, 1, 0, wide && ty + 6);
+            wire(outs, false, few ? 11 : 22 * S, N * GAP + 4, N, GAP, wide && tb - 15);
             if (phone && ty < 210) ins = outs = [];
             /* no room above the words */
             sources = ins.map((p, i) => ({ ...p, form: FORM[p.kind], next: r() * 7 }));

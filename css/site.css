@@ -1,11 +1,9 @@
-/* Home page: a blue title screen with a moving board behind the words, then the project cards. */
+/* Home page: a blue title screen with a moving board behind a pane of glass, then the project cards. Needs css/glass.css. */
+
 :root {
+    color-scheme: light;
     --blue: #1b4a97;
-    --ink: #fff;
-    --soft: #d3dff3;
-    --text: #1f1f1f;
-    --muted: #62646a;
-    --rule: #dcdcd8;
+    --soft: #e3ebf9;
     --gut: max(4.4vw, 20px, calc((100vw - 1500px) / 2));
 }
 
@@ -21,14 +19,8 @@ html {
 
 body {
     margin: 0;
-    background: #fff;
-    color: var(--text);
-    font-size: 16px;
-    line-height: 1.5;
-}
-
-main {
-    font-weight: 400;
+    color: var(--g-ink);
+    font: 17px/1.5 "Barlow", "Segoe UI", sans-serif;
 }
 
 a {
@@ -37,17 +29,17 @@ a {
     text-decoration-thickness: 1px;
 }
 
-h1,
-h2,
-h3,
-h4,
-p {
+h1, h2, h3, h4, p {
     margin: 0;
 }
 
 :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
+    outline: 3px solid rgb(37 125 224 / .7);
+    outline-offset: 2px;
+}
+
+.hero :focus-visible {
+    outline-color: #fff;
 }
 
 .skip {
@@ -56,34 +48,80 @@ p {
 }
 
 .skip:focus {
+    position: fixed;
     left: 16px;
-    top: 8px;
+    top: 12px;
     z-index: 9;
+    border-radius: 99px;
+    padding: 12px 20px;
     background: #fff;
-    color: var(--blue);
-    padding: 8px;
+    color: var(--g-accent);
 }
 
-/* title */
+/* ---------- Floating bar: stays at the top right while the page moves beneath it ---------- */
+
+.bar {
+    position: fixed;
+    z-index: 5;
+    top: 14px;
+    right: var(--gut);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 52px;
+    padding: 0 4px 0 8px;
+    border-radius: 26px;
+}
+
+.bar a {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 22px;
+    font-weight: 500;
+    color: var(--g-ink);
+    text-decoration: none;
+}
+
+.bar a:hover {
+    background: rgb(255 255 255 / .55);
+}
+
+.bar .cv {
+    padding: 0 22px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--g-solid);
+    box-shadow: var(--g-solid-edge);
+}
+
+.bar .cv:hover {
+    background: var(--g-solid-hover);
+}
+
+/* ---------- Title screen ---------- */
+
 .hero {
     position: relative;
     isolation: isolate;
-    min-height: 100vh;
-    min-height: 100svh;
-    background: var(--blue);
-    color: var(--ink);
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 76px var(--gut) 0;
     overflow: hidden;
-    padding: 0 var(--gut);
+    border-radius: 0 0 36px 36px;
+    background: radial-gradient(70vw 80vh at 0 0, #2458ab, transparent 70%), radial-gradient(60vw 70vh at 100% 100%, #163f85, transparent 70%), var(--blue);
+    color: #fff;
 }
 
 .hero canvas {
     position: absolute;
     inset: 0;
+    z-index: -2;
     width: 100%;
     height: 100%;
-    z-index: -2;
     opacity: 0;
     transition: opacity .9s;
 }
@@ -92,52 +130,36 @@ p {
     opacity: 1;
 }
 
-.bar {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 24px;
-    padding: 20px 0;
-}
-
-.bar a {
-    text-decoration: none;
-    padding: 8px 10px;
-}
-
-.bar a:hover {
-    text-decoration: underline;
-}
-
-.bar .cv {
-    border: 1px solid #fff;
-    padding: 8px 18px;
-    font-weight: 600;
-    background: var(--blue);
-}
-
-.bar .cv:hover {
-    background: #fff;
-    color: var(--blue);
-    text-decoration: none;
-}
-
+/* clear glass: the board shows through, white words stay readable */
 .title {
     position: relative;
     width: fit-content;
-    max-width: min(100%, 46rem);
+    max-width: 100%;
+    margin: auto 0;
+    padding: 44px 60px 40px 44px;
+    border-radius: 44px;
+    background: linear-gradient(180deg, rgb(255 255 255 / .15), rgb(255 255 255 / .06));
+    box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .35), inset 1.4px 1.6px 1px -.5px rgb(255 255 255 / .85), inset -1.4px -1.6px 1px -.6px rgb(255 255 255 / .6), inset 0 -14px 26px -18px rgb(190 215 255 / .5), 0 18px 50px -14px rgb(6 22 56 / .5);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: var(--lens, blur(6px));
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 120px);
+    line-height: 1;
+    letter-spacing: -.015em;
+    font-weight: 500;
 }
 
 @media (min-width: 761px) {
     .hero h1 {
         white-space: nowrap;
     }
-    .title {
-        max-width: none;
-    }
 }
 
 .hero .role {
+    margin: 14px 0 18px;
+    font-size: 21px;
     color: var(--soft);
 }
 
@@ -145,44 +167,41 @@ p {
     max-width: 34em;
 }
 
-@media (min-width: 1700px) {
-    .hero .role {
-        font-size: 26px;
-    }
-    .hero .bio {
-        font-size: 20px;
-    }
-}
-
 .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+    margin: 26px 0 10px;
 }
 
 .button {
     display: inline-block;
-    border: 1px solid #fff;
-    padding: 12px 20px;
-    text-decoration: none;
+    border-radius: 99px;
+    padding: 12px 24px;
     font-weight: 500;
-    background: var(--blue);
+    text-decoration: none;
+    background: rgb(255 255 255 / .14);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .45), inset 0 1.5px 1px -.5px rgb(255 255 255 / .8), 0 4px 14px -4px rgb(6 22 56 / .4);
+    transition: transform .35s var(--g-spring), background .15s;
 }
 
 .button:hover {
-    background: #fff;
-    color: var(--blue);
+    background: rgb(255 255 255 / .26);
 }
 
 .button.solid {
-    background: #fff;
-    color: var(--blue);
     font-weight: 600;
+    color: #124a97;
+    background: linear-gradient(180deg, #fff, #e6eefb);
+    box-shadow: inset 0 1px 0 #fff, inset 0 -8px 12px -8px rgb(90 140 215 / .45), 0 6px 18px -4px rgb(6 22 56 / .5);
 }
 
 .button.solid:hover {
-    background: var(--blue);
-    color: #fff;
+    background: #fff;
+}
+
+.button:active, .bar a:active, .go a:active {
+    transform: scale(.97);
 }
 
 .contact {
@@ -194,7 +213,7 @@ p {
 .contact a {
     padding: 8px 0;
     color: var(--soft);
-    text-decoration-color: rgba(255, 255, 255, .5);
+    text-decoration-color: rgb(255 255 255 / .5);
 }
 
 .contact a:hover {
@@ -204,85 +223,127 @@ p {
 .hold {
     position: absolute;
     right: var(--gut);
-    bottom: 18px;
-    font: inherit;
-    font-size: 14px;
-    color: var(--soft);
-    background: none;
-    border: 0;
-    padding: 10px 0;
+    bottom: 20px;
     min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 22px;
+    font: inherit;
+    font-size: 15px;
+    color: #fff;
     cursor: pointer;
-    text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, .5);
-    text-underline-offset: .2em;
-    text-decoration-thickness: 1px;
+    background: rgb(255 255 255 / .12);
+    box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .4), inset 0 1.5px 1px -.5px rgb(255 255 255 / .7);
 }
 
 .hold:hover {
-    color: #fff;
+    background: rgb(255 255 255 / .24);
 }
 
-/* grid */
+@media (min-width: 1700px) {
+    .hero .role {
+        font-size: 26px;
+    }
+
+    .hero .bio {
+        font-size: 20px;
+    }
+}
+
+/* ---------- Projects ---------- */
+
 main {
-    padding: 64px var(--gut) 24px;
+    padding: 60px var(--gut) 24px;
 }
 
 main h2 {
-    font-size: 30px;
+    font-size: 36px;
+    font-weight: 600;
     line-height: 1.15;
+    letter-spacing: -.02em;
 }
 
 .lead {
-    color: var(--muted);
     max-width: 50em;
+    margin: 8px 0 18px;
+    color: var(--g-ink2);
     text-wrap: balance;
-    margin: 8px 0 6px;
 }
 
+/* the groups float along at the top while you scroll through the cards */
 .jump {
+    position: sticky;
+    z-index: 4;
+    top: 14px;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 22px;
-    color: var(--blue);
+    gap: 2px;
+    width: fit-content;
+    max-width: 100%;
+    height: 52px;
+    padding: 4px;
+    border-radius: 26px;
+    overflow-x: auto;
+    scrollbar-width: none;
 }
 
 .jump a {
-    padding: 10px 0;
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding: 0 16px;
+    border-radius: 22px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.jump a:hover {
+    background: rgb(255 255 255 / .6);
+}
+
+.jump a[aria-current] {
+    color: var(--g-accent);
+    background: #fff;
+    box-shadow: 0 0 0 .5px rgb(28 46 86 / .08), 0 2px 6px rgb(28 46 86 / .18);
 }
 
 .group {
-    margin-top: 26px;
-    scroll-margin-top: 8px;
+    margin-top: 34px;
+    scroll-margin-top: 84px;
 }
 
 .group h3 {
-    font-size: 21px;
+    margin: 0 0 14px 4px;
+    font-size: 24px;
     font-weight: 600;
-    border-top: 1px solid var(--rule);
-    padding: 16px 0 18px;
-}
-
-.group + .group {
-    margin-top: 40px;
+    letter-spacing: -.01em;
 }
 
 .cards {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 38px 26px;
+    gap: 18px;
 }
 
 .card {
     display: flex;
     flex-direction: column;
+    padding: 10px 10px 14px;
+    scroll-margin-top: 84px;
+    transition: transform .45s var(--g-spring), box-shadow .25s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 .5px rgb(28 46 86 / .1), 0 2px 4px rgb(28 46 86 / .04), 0 18px 38px -16px rgb(28 46 86 / .32);
 }
 
 .thumb {
     display: block;
-    border: 1px solid var(--rule);
-    aspect-ratio: 16/10;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 0 0 .5px rgb(28 46 86 / .18);
 }
 
 .thumb img {
@@ -292,11 +353,15 @@ main h2 {
     object-fit: cover;
 }
 
+.card h4, .card p {
+    margin: 0 8px 6px;
+}
+
 .card h4 {
-    font-size: 18px;
-    line-height: 1.25;
+    margin-top: 14px;
+    font-size: 19px;
     font-weight: 600;
-    margin: 12px 0 4px;
+    line-height: 1.25;
 }
 
 .card h4 a {
@@ -304,49 +369,66 @@ main h2 {
 }
 
 .card h4 a:hover {
-    text-decoration: underline;
+    color: var(--g-accent);
 }
 
 .card p {
-    font-size: 15.5px;
+    font-size: 16px;
     line-height: 1.45;
-    margin-bottom: 6px;
 }
 
-.card .meta,
-.card .credit {
-    color: var(--muted);
-    font-size: 14px;
+.card .meta, .card .credit {
+    font-size: 14.5px;
+    color: var(--g-ink3);
 }
 
 .card .credit {
-    font-size: 13px;
+    font-size: 13.5px;
 }
 
 .card .go {
     display: flex;
-    gap: 18px;
-    margin: auto 0 0;
-    color: var(--blue);
+    gap: 8px;
+    margin: auto 6px 0;
+    padding-top: 6px;
 }
 
-.card .go a {
-    padding: 4px 0;
+.go a {
+    border-radius: 99px;
+    padding: 6px 18px;
+    font-weight: 500;
+    text-decoration: none;
+    background: var(--g-well);
+    transition: transform .35s var(--g-spring), background .15s;
+}
+
+.go a:hover {
+    background: rgb(88 104 138 / .2);
+}
+
+.go a[aria-label^="Open"] {
+    color: var(--g-accent);
+    background: var(--g-accent-bg);
+}
+
+.go a[aria-label^="Open"]:hover {
+    background: rgb(37 125 224 / .22);
 }
 
 footer {
-    border-top: 1px solid var(--rule);
-    margin-top: 56px;
-    padding: 22px var(--gut) 64px;
-    color: var(--muted);
     display: flex;
     flex-wrap: wrap;
     gap: 6px 24px;
+    margin: 40px var(--gut) 40px;
+    padding: 20px 26px;
+    color: var(--g-ink2);
 }
 
 footer a {
-    color: var(--blue);
+    color: var(--g-accent);
 }
+
+/* ---------- Smaller screens ---------- */
 
 @media (max-width: 1100px) {
     .cards {
@@ -354,70 +436,122 @@ footer a {
     }
 }
 
-/* type */
-body {
-    font-family:
-        "Barlow",
-        "Segoe UI",
-        sans-serif;
-    font-size: 17px;
+@media (max-width: 1200px) {
+    .title {
+        padding-right: 32px;
+    }
 }
 
-.title {
-    margin: auto 0;
-}
-
-h1 {
-    font-size: clamp(42px, 6vw, 120px);
-    line-height: 1;
-    letter-spacing: -.015em;
-    font-weight: 500;
-}
-
-.role {
-    font-size: 21px;
-    margin: 14px 0 18px;
-}
-
-.actions {
-    margin: 26px 0 12px;
+/* little height: the pane comes closer to the words */
+@media (min-width: 901px) and (max-height: 760px) {
+    .title {
+        padding: 40px 48px 34px 36px;
+        border-radius: 36px;
+    }
 }
 
 /* on a phone the words stand at the bottom and the drawing has the space above them to itself */
 @media (max-width: 599px), (max-width: 900px) and (min-height: 481px) {
-    .hero .title {
-        margin: auto 0 66px;
+    .hero {
+        padding: 76px 12px 0;
+        border-radius: 0 0 30px 30px;
     }
-    .hero .bar {
-        margin-bottom: clamp(110px, calc(100svh - 540px), 170px);
+
+    .title {
+        width: auto;
+        margin: auto 0 76px;
+        padding: 24px 22px 14px;
+        border-radius: 32px;
+    }
+
+    .hero::before {
+        content: "";
+        flex: 0 0 clamp(90px, calc(100svh - 590px), 210px);
+    }
+
+    .bar {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+    }
+
+    .hold {
+        right: 20px;
+        bottom: 16px;
+    }
+
+    .jump {
+        top: 10px;
+        margin-inline: -4px;
     }
 }
 
 /* a phone on its side */
 @media (min-width: 600px) and (max-height: 480px) {
+    .hero {
+        padding-top: 14px;
+    }
+
+    .title {
+        margin-bottom: 14px;
+        padding: 18px 40px 8px 26px;
+        border-radius: 30px;
+    }
+
     .hero h1 {
-        font-size: 52px;
+        font-size: 46px;
     }
-    .hero .bar {
-        padding: 10px 0;
+
+    .hero .role {
+        margin: 6px 0 8px;
+        font-size: 19px;
     }
-    .hero .title {
-        margin-bottom: 12px;
-    }
+
     .hero .bio {
         max-width: 23em;
+        font-size: 16px;
     }
-    .hero .role {
-        margin: 6px 0 10px;
-    }
+
     .hero .actions {
-        margin: 14px 0 4px;
+        margin: 12px 0 2px;
+    }
+
+    .bar {
+        position: absolute;
+        top: 10px;
     }
 }
 
-@media (max-width: 760px) and (min-height: 500px) {
-    .hero .bar {
-        margin-bottom: 210px;
+@media (max-width: 600px) {
+    .cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    main {
+        padding: 40px 16px 10px;
+    }
+
+    .group {
+        scroll-margin-top: 76px;
+    }
+
+    .contact a, footer a {
+        padding: 11px 0;
+    }
+
+    .go a {
+        padding: 11px 22px;
+    }
+
+    footer {
+        gap: 0 22px;
+        margin: 30px 16px;
+        padding: 16px 20px;
+        overflow-wrap: anywhere;
+    }
+
+    footer span {
+        width: 100%;
     }
 }
 
@@ -427,45 +561,23 @@ h1 {
     }
 }
 
-@media (max-width: 600px) {
-    .cards {
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .bar {
-        padding: 12px 0;
-    }
-    .bar a {
-        padding: 11px 0;
-    }
-    .bar .cv {
-        padding: 10px 16px;
-    }
-    .contact a {
-        padding: 11px 0;
-    }
-    .card .go a {
-        padding: 12px 6px;
-        margin: 0 -6px;
-    }
-    footer {
-        gap: 0 22px;
-    }
-    footer span {
-        width: 100%;
-    }
-    footer a {
-        padding: 11px 0;
-    }
-    main {
-        padding-top: 44px;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
-    .hero canvas {
+
+    .hero canvas, .button, .card, .go a {
         transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .title {
+        background: var(--blue);
+        backdrop-filter: none;
     }
 }

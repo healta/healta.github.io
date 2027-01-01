@@ -1,68 +1,17 @@
 /*
- * Shared styles for the browser toys in projects/.
- * Each page keeps its own layout in a <style> block and reads the variables below.
- * Dark on purpose: the canvases draw bright colours on a dark background.
+ * Shared styles for the browser toys in projects/: white glass over the picture, as on the home page. Needs css/glass.css.
+ * Each page keeps only its own layout in a <style> block.
+ *
+ *   .nav      the floating bar with the way back to the home page
+ *   .stage    the picture that fills the window, behind everything
+ *   .sidebar  a pane of glass on the right with the controls; on a phone it stands below the picture
+ *   .dock     a bar of glass at the bottom with the controls
  */
 
 :root {
-    --bg-primary: #121212;
-    --bg-secondary: #181818;
-    --bg-tertiary: #222222;
-    --bg-card: #181818;
-    --bg-glass: #2a2a2a;
-
-    --accent-primary: #6ea8e8;
-    --accent-secondary: #9cc3f0;
-    --accent-tertiary: #6ea8e8;
-    --accent-gradient: #3d6fa8;
-
-    --highlight-cyan: #22d3ee;
-    --highlight-emerald: #10b981;
-    --highlight-amber: #f59e0b;
-    --highlight-rose: #f43f5e;
-
-    --text-primary: #e4e4e4;
-    --text-secondary: #b0b0b0;
-    --text-muted: #8a8a8a;
-    --text-accent: var(--accent-primary);
-
-    --border-subtle: #303030;
-    --border-light: #3c3c3c;
-    --shadow-sm: none;
-    --shadow-md: none;
-    --shadow-lg: none;
-    --shadow-glow: none;
-
-    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-display: var(--font-sans);
-    --font-mono: ui-monospace, Consolas, "SF Mono", Menlo, monospace;
-
-    --space-xs: 0.25rem;
-    --space-sm: 0.5rem;
-    --space-md: 1rem;
-    --space-lg: 1.5rem;
-    --space-xl: 2rem;
-    --space-2xl: 3rem;
-    --space-3xl: 4rem;
-
-    --radius-sm: 2px;
-    --radius-md: 2px;
-    --radius-lg: 2px;
-    --radius-xl: 2px;
-    --radius-2xl: 2px;
-    --radius-full: 2px;
-
-    --transition-fast: 100ms ease;
-    --transition-base: 150ms ease;
-    --transition-slow: 200ms ease;
-    --transition-bounce: 150ms ease;
-
-    --z-base: 0;
-    --z-dropdown: 100;
-    --z-sticky: 200;
-    --z-overlay: 300;
-    --z-modal: 400;
-    --z-toast: 500;
+    color-scheme: light;
+    --gap: 14px;
+    --side: 360px;
 }
 
 *,
@@ -74,137 +23,370 @@
 }
 
 html {
-    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
-    font-family: var(--font-sans);
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    line-height: 1.5;
     min-height: 100vh;
     overflow-x: hidden;
+    color: var(--g-ink);
+    font: 16px/1.5 "Barlow", "Segoe UI", sans-serif;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-weight: 600;
-    line-height: 1.25;
-    color: var(--text-primary);
-}
-
-h1 {
-    font-size: 1.75rem;
-}
-
-h2 {
-    font-size: 1.4rem;
-}
-
-h3 {
-    font-size: 1.15rem;
-}
-
-h4 {
-    font-size: 1rem;
-}
-
-p {
-    color: var(--text-secondary);
-    max-width: 65ch;
+button, input, select {
+    font: inherit;
+    color: inherit;
 }
 
 a {
-    color: var(--accent-primary);
+    color: var(--g-accent);
 }
 
-/* Top bar with the way back to the home page */
+:focus-visible {
+    outline: 3px solid rgb(37 125 224 / .7);
+    outline-offset: 2px;
+}
+
+::selection {
+    background: rgb(37 125 224 / .25);
+}
+
+/* ---------- The way back ---------- */
 
 .nav {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: var(--z-sticky);
-    padding: var(--space-md) 0;
-    background: var(--bg-primary);
-    border-bottom: 1px solid var(--border-subtle);
-}
-
-.container {
-    width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 var(--space-lg);
-}
-
-.nav-container {
+    z-index: 20;
+    top: var(--gap);
+    left: var(--gap);
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    max-width: calc(100vw - 2 * var(--gap));
+    height: 52px;
+    padding: 0 22px 0 4px;
+    border-radius: 26px;
 }
 
 .nav-brand {
-    font-size: 1rem;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 22px;
     font-weight: 600;
-    color: var(--text-primary);
+    color: var(--g-ink);
     text-decoration: none;
 }
 
 .nav-brand:hover {
-    color: var(--accent-primary);
+    color: var(--g-accent);
+    background: rgb(255 255 255 / .6);
 }
 
-/* Controls shared by several toys */
+.nav-title {
+    overflow: hidden;
+    padding-left: 16px;
+    border-left: 1px solid var(--g-line2);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: var(--g-ink2);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
 
-.canvas-container {
-    position: relative;
-    width: 100%;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-subtle);
+/* ---------- The picture ---------- */
+
+.stage {
+    position: fixed;
+    inset: 0;
     overflow: hidden;
 }
 
-.canvas-container canvas {
+.stage canvas {
     display: block;
-    width: 100%;
-    height: auto;
 }
 
-.control-group {
-    margin-bottom: var(--space-lg);
+/* ---------- The pane with the controls ---------- */
+
+.sidebar {
+    position: fixed;
+    z-index: 10;
+    top: var(--gap);
+    right: var(--gap);
+    bottom: var(--gap);
+    width: var(--side);
+    overflow-y: auto;
+    padding: 6px 0;
+    border-radius: 30px;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(88 104 138 / .35) transparent;
 }
 
-.control-group:last-child {
-    margin-bottom: 0;
+.panel {
+    margin: 0 22px;
+    padding: 16px 0 18px;
+}
+
+.panel + .panel {
+    border-top: 1px solid var(--g-line);
+}
+
+.panel-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.panel-title i {
+    width: 18px;
+    font-size: 14px;
+    text-align: center;
+    color: var(--g-accent);
+}
+
+.control-row + .control-row, .control-row + .btn-group {
+    margin-top: 14px;
 }
 
 .control-label {
     display: block;
-    font-size: 0.75rem;
+    margin-bottom: 6px;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--g-ink2);
+}
+
+.info-text {
+    font-size: 15px;
+    color: var(--g-ink2);
+}
+
+.hint-text {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--g-ink3);
+}
+
+/* ---------- The bar with the controls ---------- */
+
+.dock {
+    position: fixed;
+    z-index: 10;
+    left: 50%;
+    bottom: var(--gap);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 26px;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--gap));
+    padding: 10px 26px 10px 10px;
+    border-radius: 34px;
+    --g-fill: linear-gradient(180deg, rgb(255 255 255 / .8), rgb(255 255 255 / .62));
+    transform: translateX(-50%);
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.control-group .control-label {
+    margin: 0;
+}
+
+.control-value {
+    min-width: 40px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--g-accent);
+}
+
+/* ---------- Buttons and fields ---------- */
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ctrl-btn, .play-btn, .step-btn, .zoom-btn {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 99px;
     font-weight: 500;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: var(--space-sm);
+    white-space: nowrap;
+    color: var(--g-ink);
+    background: var(--g-button-fill);
+    box-shadow: var(--g-button);
+    cursor: pointer;
+    transition: transform .35s var(--g-spring), background .15s;
 }
 
-.range-slider {
+.ctrl-btn {
+    padding: 0 20px;
+}
+
+.ctrl-btn i, .step-btn i, .zoom-btn i {
+    font-size: 14px;
+    color: var(--g-accent);
+}
+
+.step-btn, .zoom-btn, .ctrl-btn.icon {
+    width: 44px;
+    padding: 0;
+}
+
+.ctrl-btn:hover, .step-btn:hover, .zoom-btn:hover {
+    background: var(--g-button-hover);
+}
+
+.ctrl-btn.primary, .play-btn {
+    font-weight: 600;
+    color: #fff;
+    background: var(--g-solid);
+    box-shadow: var(--g-solid-edge);
+}
+
+.ctrl-btn.primary i {
+    color: inherit;
+}
+
+.ctrl-btn.primary:hover, .play-btn:hover {
+    background: var(--g-solid-hover);
+}
+
+.play-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+}
+
+.ctrl-btn:active, .play-btn:active, .step-btn:active, .zoom-btn:active {
+    transform: scale(.96);
+}
+
+select, input[type="number"] {
     width: 100%;
-    accent-color: var(--accent-primary);
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--g-well);
 }
 
-::selection {
-    background: rgba(110, 168, 232, 0.35);
-    color: var(--text-primary);
+select {
+    cursor: pointer;
 }
 
-@media (max-width: 768px) {
-    .container {
-        padding: 0 var(--space-md);
+select option {
+    background: #fff;
+}
+
+.dock select {
+    width: auto;
+}
+
+input[type="range"], input[type="checkbox"] {
+    accent-color: #0a60c2;
+    cursor: pointer;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 24px;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+}
+
+/* ---------- Numbers ---------- */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.stat {
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: var(--g-well);
+}
+
+.stat-value {
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--g-ink2);
+}
+
+/* ---------- Tablets and phones: the picture first, the controls below it ---------- */
+
+@media (max-width: 1024px) {
+    .stage:has(+ .sidebar) {
+        position: relative;
+        inset: auto;
+        height: min(68svh, 100vw);
+        min-height: 300px;
+    }
+
+    .sidebar {
+        position: relative;
+        inset: auto;
+        width: auto;
+        margin: -26px var(--gap) var(--gap);
+        overflow: visible;
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --gap: 10px;
+    }
+
+    .nav-brand span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .dock {
+        gap: 4px 18px;
+        padding: 10px 16px;
+        border-radius: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none !important;
+    }
+}
+
+@media (forced-colors: active) {
+    button, select, input, .stat {
+        border: 1px solid ButtonText;
     }
 }

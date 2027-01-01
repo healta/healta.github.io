@@ -10,323 +10,184 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
     <!-- Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/glass.css">
     <link rel="stylesheet" href="../css/styles.css">
 
     <style>
-        .maze-layout {
-            display: grid;
-            grid-template-columns: 1fr 300px;
-            gap: 1.5rem;
-            padding: 1.5rem;
-            min-height: 100vh;
-            padding-top: 80px;
-        }
-
-        @media (max-width: 1024px) {
-            .maze-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-
         .canvas-wrapper {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-xl);
-            overflow: hidden;
+            position: fixed;
+            inset: calc(2 * var(--gap) + 52px) calc(2 * var(--gap) + var(--side)) var(--gap) var(--gap);
             display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
+            padding: 20px;
+            overflow: hidden;
         }
 
         #maze-canvas {
             display: block;
+            margin: auto;
+            border-radius: 12px;
         }
 
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .panel {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-        }
-
-        .panel-header {
-            padding: 1rem 1.25rem;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .panel-title {
-            font-size: 0.875rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .panel-title i {
-            color: var(--accent-primary);
-        }
-
-        .panel-body {
-            padding: 1.25rem;
-        }
-
-        .control-row {
-            margin-bottom: 1rem;
-        }
-
-        .control-row:last-child {
-            margin-bottom: 0;
-        }
-
-        .control-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.5rem;
-            display: block;
-        }
-
-        .algorithm-select {
-            width: 100%;
-            padding: 0.625rem 0.875rem;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            color: var(--text-primary);
-            font-family: inherit;
-            font-size: 0.875rem;
-            cursor: pointer;
-        }
-
-        .algorithm-select:focus {
-            outline: none;
-            border-color: var(--accent-primary);
-        }
-
-        .btn-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .ctrl-btn {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            color: var(--text-secondary);
-            font-family: inherit;
-            font-size: 0.875rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .ctrl-btn:hover {
-            background: var(--bg-glass);
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-        .ctrl-btn.primary {
-            background: var(--accent-gradient);
-            border: none;
-            color: white;
-        }
-
-        .ctrl-btn.primary:hover {
+        .sidebar .ctrl-btn {
+            flex: 1 1 auto;
         }
 
         .legend {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
         }
 
         .legend-item {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            font-size: 0.8125rem;
-            color: var(--text-secondary);
+            gap: 8px;
+            font-size: 15px;
+            color: var(--g-ink2);
         }
 
         .legend-color {
-            width: 16px;
-            height: 16px;
-            border-radius: 4px;
+            width: 18px;
+            height: 18px;
+            border-radius: 6px;
+            box-shadow: inset 0 0 0 1px rgb(28 46 86 / .18);
         }
 
-        .stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
-        }
+        @media (max-width: 1024px) {
+            .canvas-wrapper {
+                position: relative;
+                inset: auto;
+                margin: calc(2 * var(--gap) + 52px) var(--gap) 0;
+                height: min(70svh, calc(100vw - 2 * var(--gap)));
+            }
 
-        .stat {
-            background: var(--bg-tertiary);
-            padding: 0.75rem;
-            border-radius: var(--radius-md);
-            text-align: center;
-        }
-
-        .stat-value {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--accent-primary);
-        }
-
-        .stat-label {
-            font-size: 0.6875rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
+            .sidebar {
+                margin-top: var(--gap);
+            }
         }
     </style>
 </head>
 
-<body>
+<body class="g-light">
     <!-- Navigation -->
-    <nav class="nav">
-        <div class="container nav-container">
-            <a href="../index.html" class="nav-brand">
-                <i class="fa-solid fa-arrow-left" style="margin-right: 0.5rem;"></i> Dimitar Dimitrov
-            </a>
-            <span style="color: var(--text-secondary);">Maze Algorithms</span>
+    <header class="nav glass">
+        <a href="../index.html" class="nav-brand"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>Dimitar Dimitrov</span></a>
+        <h1 class="nav-title">Maze Algorithms</h1>
+    </header>
+
+    <div class="canvas-wrapper sheet">
+        <canvas id="maze-canvas"></canvas>
+    </div>
+
+    <div class="sidebar glass">
+        <!-- Controls -->
+        <div class="panel">
+            <h2 class="panel-title"><i class="fa-solid fa-play"></i> Controls</h2>
+            <div class="panel-body">
+                <div class="btn-group">
+                    <button class="ctrl-btn primary" id="generate-btn">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Maze
+                    </button>
+                    <button class="ctrl-btn" id="solve-btn">
+                        <i class="fa-solid fa-route"></i> Solve Maze
+                    </button>
+                    <button class="ctrl-btn" id="clear-btn">
+                        <i class="fa-solid fa-trash"></i> Clear
+                    </button>
+                </div>
+            </div>
         </div>
-    </nav>
 
-    <div class="maze-layout">
-        <div class="canvas-wrapper">
-            <canvas id="maze-canvas"></canvas>
+        <!-- Settings -->
+        <div class="panel">
+            <h2 class="panel-title"><i class="fa-solid fa-gear"></i> Settings</h2>
+            <div class="panel-body">
+                <div class="control-row">
+                    <label class="control-label">Generation Algorithm</label>
+                    <select id="gen-algorithm" class="algorithm-select">
+                        <option value="recursive">Recursive Backtracker</option>
+                        <option value="prim">Prim's Algorithm</option>
+                        <option value="kruskal">Kruskal's Algorithm</option>
+                    </select>
+                </div>
+
+                <div class="control-row">
+                    <label class="control-label">Solving Algorithm</label>
+                    <select id="solve-algorithm" class="algorithm-select">
+                        <option value="dfs">Depth-First Search</option>
+                        <option value="bfs">Breadth-First Search</option>
+                        <option value="astar">A* Search</option>
+                    </select>
+                </div>
+
+                <div class="control-row">
+                    <label class="control-label">Size</label>
+                    <input type="range" id="size" class="range-slider" min="10" max="50" value="25">
+                </div>
+
+                <div class="control-row">
+                    <label class="control-label">Speed</label>
+                    <input type="range" id="speed" class="range-slider" min="1" max="100" value="50">
+                </div>
+            </div>
         </div>
 
-        <div class="sidebar">
-            <!-- Controls -->
-            <div class="panel">
-                <div class="panel-header">
-                    <span class="panel-title"><i class="fa-solid fa-play"></i> Controls</span>
-                </div>
-                <div class="panel-body">
-                    <div class="btn-group">
-                        <button class="ctrl-btn primary" id="generate-btn">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Maze
-                        </button>
-                        <button class="ctrl-btn" id="solve-btn">
-                            <i class="fa-solid fa-route"></i> Solve Maze
-                        </button>
-                        <button class="ctrl-btn" id="clear-btn">
-                            <i class="fa-solid fa-trash"></i> Clear
-                        </button>
+        <!-- Legend -->
+        <div class="panel">
+            <h2 class="panel-title"><i class="fa-solid fa-palette"></i> Legend</h2>
+            <div class="panel-body">
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #1b4a97;"></div>
+                        <span>Wall</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #ffffff;"></div>
+                        <span>Path</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #1fa35a;"></div>
+                        <span>Start</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #d93a3a;"></div>
+                        <span>End</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #a8cbf5;"></div>
+                        <span>Visited</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #f47230;"></div>
+                        <span>Solution</span>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Settings -->
-            <div class="panel">
-                <div class="panel-header">
-                    <span class="panel-title"><i class="fa-solid fa-gear"></i> Settings</span>
-                </div>
-                <div class="panel-body">
-                    <div class="control-row">
-                        <label class="control-label">Generation Algorithm</label>
-                        <select id="gen-algorithm" class="algorithm-select">
-                            <option value="recursive">Recursive Backtracker</option>
-                            <option value="prim">Prim's Algorithm</option>
-                            <option value="kruskal">Kruskal's Algorithm</option>
-                        </select>
+        <!-- Stats -->
+        <div class="panel">
+            <h2 class="panel-title"><i class="fa-solid fa-chart-simple"></i> Statistics</h2>
+            <div class="panel-body">
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value" id="stat-cells">0</div>
+                        <div class="stat-label">Cells</div>
                     </div>
-
-                    <div class="control-row">
-                        <label class="control-label">Solving Algorithm</label>
-                        <select id="solve-algorithm" class="algorithm-select">
-                            <option value="dfs">Depth-First Search</option>
-                            <option value="bfs">Breadth-First Search</option>
-                            <option value="astar">A* Search</option>
-                        </select>
+                    <div class="stat">
+                        <div class="stat-value" id="stat-visited">0</div>
+                        <div class="stat-label">Visited</div>
                     </div>
-
-                    <div class="control-row">
-                        <label class="control-label">Size</label>
-                        <input type="range" id="size" class="range-slider" min="10" max="50" value="25">
+                    <div class="stat">
+                        <div class="stat-value" id="stat-path">0</div>
+                        <div class="stat-label">Path Length</div>
                     </div>
-
-                    <div class="control-row">
-                        <label class="control-label">Speed</label>
-                        <input type="range" id="speed" class="range-slider" min="1" max="100" value="50">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Legend -->
-            <div class="panel">
-                <div class="panel-header">
-                    <span class="panel-title"><i class="fa-solid fa-palette"></i> Legend</span>
-                </div>
-                <div class="panel-body">
-                    <div class="legend">
-                        <div class="legend-item">
-                            <div class="legend-color" style="background: #12121a;"></div>
-                            <span>Wall</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-color" style="background: #1e1e2e;"></div>
-                            <span>Path</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-color" style="background: #22c55e;"></div>
-                            <span>Start</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-color" style="background: #ef4444;"></div>
-                            <span>End</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-color" style="background: #6ea8e8;"></div>
-                            <span>Visited</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-color" style="background: #f59e0b;"></div>
-                            <span>Solution</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Stats -->
-            <div class="panel">
-                <div class="panel-header">
-                    <span class="panel-title"><i class="fa-solid fa-chart-simple"></i> Statistics</span>
-                </div>
-                <div class="panel-body">
-                    <div class="stats">
-                        <div class="stat">
-                            <div class="stat-value" id="stat-cells">0</div>
-                            <div class="stat-label">Cells</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-value" id="stat-visited">0</div>
-                            <div class="stat-label">Visited</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-value" id="stat-path">0</div>
-                            <div class="stat-label">Path Length</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-value" id="stat-time">0ms</div>
-                            <div class="stat-label">Time</div>
-                        </div>
+                    <div class="stat">
+                        <div class="stat-value" id="stat-time">0ms</div>
+                        <div class="stat-label">Time</div>
                     </div>
                 </div>
             </div>
@@ -353,20 +214,19 @@
         const SOLUTION = 5;
 
         const colors = {
-            [WALL]: '#12121a',
-            [PATH]: '#1e1e2e',
-            [START]: '#22c55e',
-            [END]: '#ef4444',
-            [VISITED]: '#6ea8e8',
-            [SOLUTION]: '#f59e0b'
+            [WALL]: '#1b4a97',
+            [PATH]: '#ffffff',
+            [START]: '#1fa35a',
+            [END]: '#d93a3a',
+            [VISITED]: '#a8cbf5',
+            [SOLUTION]: '#f47230'
         };
 
         function resizeCanvas() {
             const wrapper = canvas.parentElement;
-            const size = Math.min(wrapper.clientWidth - 32, wrapper.clientHeight - 32);
-            canvas.width = size;
-            canvas.height = size;
+            const size = Math.min(wrapper.clientWidth - 40, wrapper.clientHeight - 40);
             cellSize = Math.floor(size / gridSize);
+            canvas.width = canvas.height = cellSize * gridSize;
         }
 
         function initGrid() {
@@ -383,7 +243,7 @@
         }
 
         function draw() {
-            ctx.fillStyle = '#12121a';
+            ctx.fillStyle = colors[WALL];
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
             for (let y = 0; y < gridSize; y++) {
@@ -641,6 +501,7 @@
         initGrid();
         draw();
     </script>
+    <script src="../js/glass.js"></script>
 </body>
 
 </html>

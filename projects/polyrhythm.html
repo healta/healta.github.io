@@ -10,6 +10,10 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
     <!-- Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/glass.css">
     <link rel="stylesheet" href="../css/styles.css">
 
     <style>
@@ -17,147 +21,64 @@
             overflow: hidden;
         }
 
-        .polyrhythm-layout {
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            padding-top: 60px;
+        .dock input[type="range"] {
+            width: 110px;
         }
 
-        .canvas-container {
-            flex: 1;
+        .dock label {
             display: flex;
             align-items: center;
-            justify-content: center;
-            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0f 100%);
-        }
-
-        #polyrhythm-canvas {
-            display: block;
-        }
-
-        .controls-bar {
-            background: var(--bg-secondary);
-            border-top: 1px solid var(--border-subtle);
-            padding: 1rem 2rem;
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .control-group {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .control-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .control-value {
-            font-size: 0.875rem;
-            color: var(--accent-primary);
-            min-width: 40px;
-        }
-
-        .play-btn {
-            width: 48px;
-            height: 48px;
-            background: var(--accent-gradient);
-            border: none;
-            border-radius: var(--radius-full);
-            color: white;
-            font-size: 1.25rem;
+            gap: 8px;
+            min-height: 44px;
             cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .play-btn:hover {
-            transform: scale(1.1);
-        }
-
-        .ctrl-btn {
-            width: 40px;
-            height: 40px;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            color: var(--text-secondary);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .ctrl-btn:hover {
-            background: var(--bg-glass);
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
         }
     </style>
 </head>
 
-<body>
+<body class="g-light">
     <!-- Navigation -->
-    <nav class="nav">
-        <div class="container nav-container">
-            <a href="../index.html" class="nav-brand">
-                <i class="fa-solid fa-arrow-left" style="margin-right: 0.5rem;"></i> Dimitar Dimitrov
-            </a>
-            <span style="color: var(--text-secondary);">Polyrhythm Visualizer</span>
+    <header class="nav glass">
+        <a href="../index.html" class="nav-brand"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>Dimitar Dimitrov</span></a>
+        <h1 class="nav-title">Polyrhythm Visualizer</h1>
+    </header>
+
+    <div class="stage">
+        <canvas id="polyrhythm-canvas"></canvas>
+    </div>
+
+    <div class="dock glass">
+        <div class="control-group">
+            <button class="play-btn" id="play-btn" title="Play/Pause">
+                <i class="fa-solid fa-pause" id="play-icon"></i>
+            </button>
+            <button class="ctrl-btn icon" id="reset-btn" title="Reset">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
         </div>
-    </nav>
 
-    <div class="polyrhythm-layout">
-        <div class="canvas-container">
-            <canvas id="polyrhythm-canvas"></canvas>
+        <div class="control-group">
+            <span class="control-label">Circles</span>
+            <input type="range" id="circle-count" class="range-slider" min="3" max="30" value="21">
+            <span class="control-value" id="circle-count-value">21</span>
         </div>
 
-        <div class="controls-bar">
-            <div class="control-group">
-                <button class="play-btn" id="play-btn" title="Play/Pause">
-                    <i class="fa-solid fa-pause" id="play-icon"></i>
-                </button>
-                <button class="ctrl-btn" id="reset-btn" title="Reset">
-                    <i class="fa-solid fa-rotate-right"></i>
-                </button>
-            </div>
+        <div class="control-group">
+            <span class="control-label">Base Speed</span>
+            <input type="range" id="base-speed" class="range-slider" min="50" max="200" value="100">
+            <span class="control-value" id="base-speed-value">1.0x</span>
+        </div>
 
-            <div class="control-group">
-                <span class="control-label">Circles</span>
-                <input type="range" id="circle-count" class="range-slider" min="3" max="30" value="21"
-                    style="width: 120px;">
-                <span class="control-value" id="circle-count-value">21</span>
-            </div>
+        <div class="control-group">
+            <span class="control-label">Volume</span>
+            <input type="range" id="volume" class="range-slider" min="0" max="100" value="20">
+            <span class="control-value" id="volume-value">20%</span>
+        </div>
 
-            <div class="control-group">
-                <span class="control-label">Base Speed</span>
-                <input type="range" id="base-speed" class="range-slider" min="50" max="200" value="100"
-                    style="width: 120px;">
-                <span class="control-value" id="base-speed-value">1.0x</span>
-            </div>
-
-            <div class="control-group">
-                <span class="control-label">Volume</span>
-                <input type="range" id="volume" class="range-slider" min="0" max="100" value="20" style="width: 100px;">
-                <span class="control-value" id="volume-value">20%</span>
-            </div>
-
-            <div class="control-group">
-                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-                    <input type="checkbox" id="show-trails" checked style="accent-color: var(--accent-primary);">
-                    <span class="control-label" style="margin: 0;">Trails</span>
-                </label>
-            </div>
+        <div class="control-group">
+            <label>
+                <input type="checkbox" id="show-trails" checked>
+                <span class="control-label">Trails</span>
+            </label>
         </div>
     </div>
 
@@ -179,19 +100,26 @@
             '#ef4444', '#f97316', '#f59e0b', '#eab308', '#84cc16',
             '#22c55e', '#10b981', '#14b8a6', '#06b6d4', '#0ea5e9',
             '#3b82f6', '#6366f1', '#8b5cf6', '#a855f7', '#d946ef',
-            '#ec4899', '#f43f5e', '#fb7185', '#fda4af', '#fecdd3',
-            '#fef08a', '#a3e635', '#4ade80', '#2dd4bf', '#22d3ee',
-            '#38bdf8', '#818cf8', '#c084fc', '#e879f9', '#f472b6'
+            '#ec4899', '#f43f5e', '#e11d48', '#be123c', '#c2410c',
+            '#b45309', '#4d7c0f', '#15803d', '#0f766e', '#0e7490',
+            '#0369a1', '#4338ca', '#7e22ce', '#a21caf', '#be185d'
         ];
+
+        /* the part of the window between the bar at the top and the one at the bottom */
+        const free = () => ({
+            top: document.querySelector('.nav').getBoundingClientRect().bottom,
+            bottom: document.querySelector('.dock').getBoundingClientRect().top
+        });
 
         function resizeCanvas() {
             const container = canvas.parentElement;
             canvas.width = container.clientWidth;
             canvas.height = container.clientHeight;
 
+            const { top, bottom } = free();
             centerX = canvas.width / 2;
-            centerY = canvas.height / 2;
-            radius = Math.min(canvas.width, canvas.height) / 2 - 40;
+            centerY = (top + bottom) / 2;
+            radius = Math.max(60, Math.min(canvas.width, bottom - top) / 2 - 22);
 
             initCircles();
         }
@@ -256,29 +184,27 @@
         }
 
         function draw() {
-            // Background with trail effect
-            if (showTrails) {
-                ctx.fillStyle = 'rgba(10, 10, 15, 0.3)';
-            } else {
-                ctx.fillStyle = '#0a0a0f';
-            }
+            // Fade what was drawn before, so that the circles leave trails
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.fillStyle = showTrails ? 'rgba(0, 0, 0, 0.3)' : '#000';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.globalCompositeOperation = 'source-over';
 
             // Draw main circle
-            ctx.strokeStyle = 'rgba(110, 168, 232, 0.3)';
+            ctx.strokeStyle = 'rgba(10, 96, 194, 0.3)';
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
             ctx.stroke();
 
             // Draw center point
-            ctx.fillStyle = 'rgba(110, 168, 232, 0.5)';
+            ctx.fillStyle = 'rgba(10, 96, 194, 0.5)';
             ctx.beginPath();
             ctx.arc(centerX, centerY, 4, 0, Math.PI * 2);
             ctx.fill();
 
             // Draw lines from circles to center (subtle)
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+            ctx.strokeStyle = 'rgba(38, 58, 98, 0.05)';
             ctx.lineWidth = 1;
             for (let i = 0; i < circles.length; i++) {
                 const circle = circles[i];
@@ -300,7 +226,7 @@
                     circle.x, circle.y, 15
                 );
                 gradient.addColorStop(0, circle.color);
-                gradient.addColorStop(1, 'transparent');
+                gradient.addColorStop(1, circle.color + '00');
 
                 ctx.fillStyle = gradient;
                 ctx.beginPath();
@@ -360,6 +286,7 @@
         // Start
         animate();
     </script>
+    <script src="../js/glass.js"></script>
 </body>
 
 </html>
